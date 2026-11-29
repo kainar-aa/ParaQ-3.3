@@ -105,7 +105,7 @@ public class ParaQApi {
     ensure(search.length()<=120,"Search too long");String like="%"+search.toLowerCase(Locale.ROOT)+"%";
     var out=query("""
       SELECT b.id,b.title,b.title_kk,b.title_ru,b.title_en,b.author,b.genre,b.language,b.description,b.cover_url,b.copies,
-      CASE WHEN b.content IS NULL THEN FALSE ELSE TRUE END AS online,
+      CASE WHEN b.content IS NOT NULL OR EXISTS(SELECT 1 FROM book_translations bt WHERE bt.book_id=b.id) THEN TRUE ELSE FALSE END AS online,
       (b.copies-(SELECT COUNT(*) FROM reservations r WHERE r.book_id=b.id AND r.status IN ('RESERVED','READY','ISSUED'))) AS available,
       COALESCE((SELECT AVG(CAST(v.rating AS DECIMAL(5,2))) FROM reviews v WHERE v.book_id=b.id),0) AS rating
       FROM books b WHERE b.is_public=TRUE AND (LOWER(b.title) LIKE ? OR LOWER(b.author) LIKE ? OR LOWER(b.genre) LIKE ? OR LOWER(COALESCE(b.title_kk,'')) LIKE ? OR LOWER(COALESCE(b.title_ru,'')) LIKE ?)
@@ -116,7 +116,7 @@ public class ParaQApi {
   @GetMapping("/books/{bid}") public Map<String,Object> book(@PathVariable long bid){
     return single("""
       SELECT b.id,b.title,b.title_kk,b.title_ru,b.title_en,b.author,b.genre,b.language,b.description,b.cover_url,b.copies,
-      CASE WHEN b.content IS NULL THEN FALSE ELSE TRUE END AS online,
+      CASE WHEN b.content IS NOT NULL OR EXISTS(SELECT 1 FROM book_translations bt WHERE bt.book_id=b.id) THEN TRUE ELSE FALSE END AS online,
       b.content_type,(b.copies-(SELECT COUNT(*) FROM reservations r WHERE r.book_id=b.id AND r.status IN ('RESERVED','READY','ISSUED'))) AS available
       FROM books b WHERE b.id=? AND b.is_public=TRUE
       """,bid);
@@ -300,7 +300,7 @@ public class ParaQApi {
     );
   }
   @GetMapping("/admin/books") public List<Map<String,Object>> adminBooks(Principal p){
-    requireRole(p,"ADMIN");return query("SELECT id,title,title_kk,title_ru,title_en,author,genre,language,description,cover_url,copies,content_type,is_public,CASE WHEN content IS NULL THEN FALSE ELSE TRUE END AS online FROM books ORDER BY id DESC");
+    requireRole(p,"ADMIN");return query("SELECT id,title,title_kk,title_ru,title_en,author,genre,language,description,cover_url,copies,content_type,is_public,CASE WHEN content IS NOT NULL OR EXISTS(SELECT 1 FROM book_translations bt WHERE bt.book_id=books.id) THEN TRUE ELSE FALSE END AS online, EXISTS(SELECT 1 FROM book_translations btl WHERE btl.book_id=books.id AND btl.lang='kk') AS has_kk, EXISTS(SELECT 1 FROM book_translations btr WHERE btr.book_id=books.id AND btr.lang='ru') AS has_ru, EXISTS(SELECT 1 FROM book_translations bte WHERE bte.book_id=books.id AND bte.lang='en') AS has_en FROM books ORDER BY id DESC");
   }
   public record BookInput(String title,String titleKk,String titleRu,String titleEn,String author,String genre,String language,String description,String coverUrl,Integer copies,Boolean isPublic){}
   private void validateBook(BookInput x){

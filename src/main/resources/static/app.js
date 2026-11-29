@@ -96,10 +96,12 @@ function coverColor(b){const palette=['#7d8d78','#a98876','#718c91','#8d806c','#
 function cover(b){const txt=esc(title(b)),auth=esc(b.author);const url=String(b.cover_url||'');
   return `<div class="book-cover" style="--cover:${coverColor(b)}"><small>PARAQ • LIBRARY</small><b>${txt}</b><small>${auth}</small>${url.startsWith('https://')?`<img loading="lazy" alt="" src="${esc(url)}" onerror="this.remove()">`:''}</div>`;
 }
+function isRomeo(b){return String(b?.title||'').toLowerCase()==='romeo and juliet'}
 function card(b){const fav=state.favorites.some(f=>Number(f.id)===Number(b.id));return `<article class="book-card">
   <button type="button" data-action="favorite" data-id="${b.id}" class="heart ${fav?'active':''}" title="${esc(t('favorites'))}" aria-label="${esc(t('favorites'))}">${fav?'♥':'♡'}</button>
   <button type="button" class="cover-open" data-action="detail" data-id="${b.id}">${cover(b)}</button>
   <h3 title="${esc(title(b))}">${esc(title(b))}</h3><p class="muted">${esc(b.author)}</p>
+  ${isRomeo(b)?`<button type="button" class="story-chip" data-action="story" data-id="${b.id}">✦ StoryMode</button>`:''}
   <div class="card-bottom"><span class="book-type">${b.online&&Number(b.copies)>0?esc(t('hybrid')):b.online?esc(t('electronic')):esc(t('physical'))}</span><button class="link-btn" data-action="detail" data-id="${b.id}">${esc(t('more'))} →</button></div>
   </article>`}
 function renderBooks(list,target,emptyKey='noBooks'){$(target).innerHTML=list.length?list.map(card).join(''):empty(emptyKey)}
@@ -116,6 +118,7 @@ async function favorite(id){if(!isLogged()){openAuth();return}const exists=state
 async function detail(id){state.chosenBook=id;try{const b=await api('/api/books/'+id);const reviews=await api('/api/books/'+id+'/reviews');$('book-dialog-title').textContent=title(b);
   const available=Number(b.available);$('book-dialog-body').innerHTML=`<div class="detail-grid">${cover(b)}<div><h3>${esc(title(b))}</h3><div class="muted">${esc(b.author)} · ${esc(genreLabel(b.genre))}</div><p>${esc(b.description||'')}</p><div class="detail-info">${esc(t('copies'))}: ${Number(b.copies)} · ${esc(t('available'))}: ${available}</div>
   <div class="detail-actions">${b.online?`<button class="primary-btn" data-action="read" data-id="${b.id}">${esc(t('read'))}</button>`:''}${Number(b.copies)>0?(available>0?`<button class="secondary-btn" data-action="reserve" data-id="${b.id}">${esc(t('reserveNow'))}</button>`:`<button class="secondary-btn" data-action="waitlist" data-id="${b.id}">${esc(t('waitlist'))}</button>`):''}
+  ${isRomeo(b)?`<button class="story-highlight-btn" data-action="story" data-id="${b.id}">✦ StoryMode · ${state.lang==='en'?'My path':state.lang==='ru'?'Мой путь':'Менің жолым'}</button>`:''}
   <button class="secondary-btn" data-action="favorite" data-id="${b.id}">♡ ${esc(t('favorites'))}</button></div></div></div>
   <div style="margin-top:24px"><h3>${esc(t('reviews'))}</h3>${reviews.map(r=>`<div class="notice"><b>${esc(r.full_name)}</b> · ${'★'.repeat(Math.max(0,Math.min(5,Number(r.rating))))}<p>${esc(r.body||'')}</p></div>`).join('')||empty('emptyTable')}
   ${isLogged()?`<form id="review-form" class="form-stack"><label><span>${esc(t('rating'))}</span><select name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} ★</option>`).join('')}</select></label><textarea name="body" maxlength="1000" placeholder="${esc(t('reviewPlace'))}"></textarea><button class="secondary-btn">${esc(t('rateSave'))}</button></form>`:''}</div>`;modal('book-dialog');
@@ -169,7 +172,7 @@ async function renderAdmin(){if(!isAdmin())return;
     const x=await api('/api/admin/stats');let cells=[['books','bookCount'],['copies','copies'],['users','users'],['staff','staff'],['activeReservations','activeLoans'],['completedLoans','completedLoans']];
     html=`<div class="metrics">${cells.map(([k,l])=>`<div class="metric"><strong>${Number(x[k])}</strong><small>${esc(t(l))}</small></div>`).join('')}</div><div class="panel"><h3>${esc(t('adminHint'))}</h3><p class="muted">${esc(t('adminPanel'))} · ParaQ</p></div>`;
   }else if(state.admin==='books'){
-    state.adminBooks=await api('/api/admin/books');html=adminForm(null)+table([t('name'),t('author'),t('copies'),t('status'),t('apply')],state.adminBooks.map(b=>`<tr><td>${esc(b.title)} ${b.online?'📖':''}</td><td>${esc(b.author)}</td><td>${Number(b.copies)}</td><td>${b.is_public?esc(t('active')):esc(t('archive'))}</td><td><button class="small-btn" data-action="edit-book" data-id="${b.id}">${esc(t('edit'))}</button><button class="small-btn" data-action="upload-book" data-id="${b.id}">${esc(t('upload'))}</button></td></tr>`));
+    state.adminBooks=await api('/api/admin/books');html=adminForm(null)+table([t('name'),t('author'),t('copies'),t('status'),t('apply')],state.adminBooks.map(b=>`<tr><td>${esc(b.title)} ${b.online?'📖':''}</td><td>${esc(b.author)}</td><td>${Number(b.copies)}</td><td>${b.is_public?esc(t('active')):esc(t('archive'))}</td><td><button class="small-btn" data-action="edit-book" data-id="${b.id}">${esc(t('edit'))}</button><button class="small-btn" data-action="upload-book" data-id="${b.id}">${esc(t('upload'))}</button>${isRomeo(b)?`<div class="translation-actions"><button class="small-btn" data-action="import-romeo" data-id="${b.id}" data-lang="en">↓ EN ${b.has_en?'✓':''}</button><button class="small-btn" data-action="import-romeo" data-id="${b.id}" data-lang="ru">↓ RU ${b.has_ru?'✓':''}</button><button class="small-btn" data-action="upload-translation" data-id="${b.id}" data-lang="kk">↑ ҚАЗ ${b.has_kk?'✓':''}</button><button class="small-btn" data-action="upload-translation" data-id="${b.id}" data-lang="en">↑ EN</button><button class="small-btn" data-action="upload-translation" data-id="${b.id}" data-lang="ru">↑ RU</button></div>`:''}</td></tr>`));
   }else if(state.admin==='users'){
     const xs=await api('/api/admin/users');html=table([t('username'),t('fullName'),t('phone'),t('status'),t('activeLoans'),t('apply')],xs.map(u=>`<tr><td>${esc(u.username)}</td><td>${esc(u.full_name)}<small class="muted"> ${esc(u.email)}</small></td><td>${esc(u.phone)}</td><td>${u.deleted_at?esc(t('deleteAccount')):u.active&&!u.banned_until?esc(t('active')):esc(t('blocked'))}</td><td>${Number(u.issued_count)}</td><td>${u.deleted_at?'—':`<button class="small-btn" data-action="user-ban" data-id="${u.id}">${esc(t('ban'))}</button><button class="small-btn" data-action="user-unban" data-id="${u.id}">${esc(t('unban'))}</button><button class="small-btn warn" data-action="user-delete" data-id="${u.id}">${esc(t('deleteAccount'))}</button>`}</td></tr>`));
   }else if(state.admin==='staff'){
@@ -195,16 +198,47 @@ async function userCommand(kind,id){const admin=kind.startsWith('staff'),action=
 async function userDelete(id){if(!confirm(t('deleteAccount')+'? '+t('confirm')))return;
   try{await api('/api/admin/users/'+id,{method:'DELETE'});toast(t('done'));renderAdmin()}catch(e){toast(e.message)}}
 async function adminEditBook(id){state.admin='books';renderAdmin();const b=state.adminBooks.find(x=>Number(x.id)===Number(id));if(b){$('admin-content').innerHTML=adminForm(b)+$('admin-content').innerHTML;$('admin-book-form').scrollIntoView({behavior:'smooth'})}}
-async function readBook(id){if(!isLogged()){openAuth();return}state.readerBook=Number(id);const b=state.books.find(x=>Number(x.id)===Number(id));if(!b){toast(t('fileMissing'));return}dialogClose('book-dialog');
- try{const r=await fetch('/api/books/'+id+'/content',{credentials:'same-origin'});if(!r.ok){const z=await r.json().catch(()=>({}));throw new Error(z.error||t('fileMissing'))}
-   const type=r.headers.get('content-type')||'text/plain';const reader=$('reader-content');reader.innerHTML='';reader.classList.remove('pdf-content');
-   if(type.includes('pdf')){const blob=await r.blob();const url=URL.createObjectURL(blob);const frame=document.createElement('iframe');frame.title=title(b);frame.src=url;reader.append(frame);reader.classList.add('pdf-content');reader.dataset.blobUrl=url}
-   else if(type.includes('epub')){const txt=await api('/api/books/'+id+'/epub-text');reader.textContent=txt}
-   else{reader.textContent=await r.text()}
+async function readBook(id){
+ if(!isLogged()){openAuth();return}
+ state.readerBook=Number(id);const b=state.books.find(x=>Number(x.id)===Number(id));if(!b){toast(t('fileMissing'));return}
+ dialogClose('book-dialog');
+ try{
+   let langs=await api('/api/book-languages/'+id);
+   const select=$('reader-language');select.hidden=!langs.length;select.innerHTML=langs.map(x=>`<option value="${esc(x.lang)}">${esc({kk:'ҚАЗ',ru:'РУС',en:'ENG'}[x.lang]||x.lang)}</option>`).join('');
+   const pref=langs.some(x=>x.lang===state.lang)?state.lang:langs[0]?.lang;
+   if(pref){select.value=pref;await loadReaderLanguage(pref)}
+   else await loadReaderOriginal(id,b);
    $('reader-title').textContent=title(b);$('reader-dialog').dataset.readerTheme=state.readerTheme;$('reader-theme').value=state.readerTheme;
-   reader.style.setProperty('--reader-size',state.readerSize+'px');state.readerPercent=Number(state.progress.find(p=>Number(p.id)===id)?.percentage||0);
+   $('reader-content').style.setProperty('--reader-size',state.readerSize+'px');state.readerPercent=Number(state.progress.find(x=>Number(x.id)===id)?.percentage||0);
    $('reader-progress').value=state.readerPercent;$('reader-percent').textContent=state.readerPercent+'%';modal('reader-dialog');
- }catch(e){toast(e.message)}}
+ }catch(e){toast(e.message)}
+}
+async function loadReaderLanguage(lang){
+ const r=await fetch(`/api/book-languages/${state.readerBook}/${lang}`,{credentials:'same-origin'});
+ if(!r.ok)throw new Error('This language is not uploaded yet');
+ const reader=$('reader-content');const blob=reader.dataset.blobUrl;if(blob){URL.revokeObjectURL(blob);delete reader.dataset.blobUrl}
+ reader.classList.remove('pdf-content');reader.textContent=await r.text();reader.scrollTop=0;
+}
+async function loadReaderOriginal(id,b){
+ const r=await fetch('/api/books/'+id+'/content',{credentials:'same-origin'});
+ if(!r.ok){throw new Error(t('fileMissing'))}
+ const type=r.headers.get('content-type')||'text/plain',reader=$('reader-content');reader.innerHTML='';reader.classList.remove('pdf-content');
+ if(type.includes('pdf')){const blob=await r.blob();const url=URL.createObjectURL(blob);const frame=document.createElement('iframe');frame.title=title(b);frame.src=url;reader.append(frame);reader.classList.add('pdf-content');reader.dataset.blobUrl=url}
+ else if(type.includes('epub')){reader.textContent=await api('/api/books/'+id+'/epub-text')}
+ else reader.textContent=await r.text();
+}
+async function importRomeo(id,lang){
+ if(!confirm(`Romeo and Juliet: ${lang.toUpperCase()} толық мәтінін қоғамдық дереккөзден импорттаймыз ба?`))return;
+ try{const result=await api(`/api/book-languages/${id}/${lang}/import`,{method:'POST'});toast(`✓ ${lang.toUpperCase()}: ${result.characters} таңба`);await refreshAll();renderAdmin()}
+ catch(e){toast(e.message)}
+}
+async function uploadTranslation(id,lang){
+ const input=document.createElement('input');input.type='file';input.accept='.txt';input.onchange=async()=>{
+  if(!input.files?.length)return;const form=new FormData();form.append('file',input.files[0]);
+  try{const out=await api(`/api/book-languages/${id}/${lang}`,{method:'POST',body:form});toast(`✓ ${lang.toUpperCase()}: ${out.characters} таңба`);await refreshAll();renderAdmin()}
+  catch(e){toast(e.message)}
+ };input.click();
+}
 async function saveProgress(){try{if(!state.readerBook)return;await api('/api/books/'+state.readerBook+'/progress',{method:'PUT',body:{percentage:state.readerPercent}});toast(t('progressSaved'));state.progress=await api('/api/progress')}
  catch(e){toast(e.message)}}
 function readerClose(){const url=$('reader-content').dataset.blobUrl;if(url){URL.revokeObjectURL(url);delete $('reader-content').dataset.blobUrl}saveProgress();dialogClose('reader-dialog')}
@@ -222,7 +256,10 @@ async function openNotifications(){if(!isLogged()){openAuth();return}const p=$('
   $('notifications-list').innerHTML=state.notices.length?state.notices.map(n=>`<div class="notice ${n.seen?'':'unseen'}">${esc(n['message_'+state.lang]||n.message_kk)}</div>`).join(''):empty('emptyNotifications');}}
 async function markRead(){try{await api('/api/notifications/read',{method:'POST'});state.notices=await api('/api/notifications');$('notifications-pop').hidden=true;updateHeader()}catch(e){toast(e.message)}}
 async function reviewSubmit(e){e.preventDefault();try{await api(`/api/books/${state.chosenBook}/reviews`,{method:'POST',body:{rating:Number(e.target.elements.rating.value),body:e.target.elements.body.value}});dialogClose('book-dialog');await detail(state.chosenBook)}catch(e){toast(e.message)}}
-async function userActions(action,id){try{
+async function userActions(action,id,lang){try{
+  if(action==='story')return storyOpen(id);
+  if(action==='import-romeo')return importRomeo(id,lang);
+  if(action==='upload-translation')return uploadTranslation(id,lang);
   if(action==='favorite')return favorite(id);
   if(action==='detail')return detail(id);
   if(action==='read')return readBook(id);
@@ -244,7 +281,7 @@ function initEvents(){
   document.addEventListener('click',e=>{
     const close=e.target.closest('[data-close]');if(close){const id=close.dataset.close;if(id==='reader-dialog')readerClose();else dialogClose(id);return}
     const nav=e.target.closest('[data-nav]');if(nav){go(nav.dataset.nav);return}
-    const a=e.target.closest('[data-action]');if(a){userActions(a.dataset.action,Number(a.dataset.id||0));return}
+    const a=e.target.closest('[data-action]');if(a){userActions(a.dataset.action,Number(a.dataset.id||0),a.dataset.lang);return}
     const at=e.target.closest('[data-auth-tab]');if(at){state.authTab=at.dataset.authTab;renderAuth();return}
     const tab=e.target.closest('[data-tab]');if(tab){state.tab=tab.dataset.tab;renderMyBooks();return}
     const ad=e.target.closest('[data-admin]');if(ad){state.admin=ad.dataset.admin;renderAdmin();return}
@@ -262,6 +299,7 @@ function initEvents(){
     form.elements.reservationId.focus();
   });
   document.addEventListener('submit',e=>{if(e.target.id==='review-form'){e.preventDefault();reviewSubmit(e)}if(e.target.id==='admin-book-form'){e.preventDefault();adminSaveBook(e)}if(e.target.id==='admin-staff-form'){e.preventDefault();staffCreate(e)}});
+  $('reader-language').onchange=async e=>{try{await loadReaderLanguage(e.target.value)}catch(err){toast(err.message)}};
   $('reader-theme').onchange=e=>{state.readerTheme=e.target.value;localStorage.setItem('paraq-reader-theme',state.readerTheme);$('reader-dialog').dataset.readerTheme=state.readerTheme};
   $('reader-smaller').onclick=()=>{state.readerSize=Math.max(14,state.readerSize-2);$('reader-content').style.setProperty('--reader-size',state.readerSize+'px');localStorage.setItem('paraq-reader-size',state.readerSize)};
   $('reader-larger').onclick=()=>{state.readerSize=Math.min(34,state.readerSize+2);$('reader-content').style.setProperty('--reader-size',state.readerSize+'px');localStorage.setItem('paraq-reader-size',state.readerSize)};
