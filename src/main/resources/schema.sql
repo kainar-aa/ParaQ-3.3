@@ -131,3 +131,14 @@ CREATE TABLE IF NOT EXISTS book_translations (
  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
  PRIMARY KEY(book_id,lang)
 );
+
+-- Reader Passport / Quest / Time Capsule. No changes to existing StoryMode data.
+CREATE TABLE IF NOT EXISTS reading_capsules (
+ user_id BIGINT NOT NULL REFERENCES app_users(id),
+ book_id BIGINT NOT NULL REFERENCES books(id),
+ prediction VARCHAR(800) NOT NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ opened_at TIMESTAMP NULL,
+ PRIMARY KEY(user_id,book_id)
+);
+CREATE INDEX IF NOT EXISTS ix_capsules_book ON reading_capsules(book_id);

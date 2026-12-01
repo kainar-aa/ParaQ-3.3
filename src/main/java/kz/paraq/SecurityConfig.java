@@ -32,7 +32,7 @@ public class SecurityConfig {
   @Bean SecurityFilterChain security(HttpSecurity http) throws Exception {
     http.csrf(c->c.csrfTokenRepository(CookieCsrfTokenRepository.withHttpOnlyFalse()))
       .authorizeHttpRequests(a->a
-        .requestMatchers("/","/index.html","/app.js","/style.css","/story.js","/story.css","/favicon.ico","/favicon.png","/apple-touch-icon.png","/logo.png","/logo-256.png","/icon-192.png","/health","/error").permitAll()
+        .requestMatchers("/","/index.html","/app.js","/style.css","/story.js","/story.css","/passport.js","/passport.css","/favicon.ico","/favicon.png","/apple-touch-icon.png","/logo.png","/logo-256.png","/icon-192.png","/health","/error").permitAll()
         .requestMatchers(HttpMethod.GET,"/api/auth/csrf","/api/auth/me","/api/books","/api/books/*","/api/books/*/reviews").permitAll()
         .requestMatchers(HttpMethod.POST,"/api/auth/register").permitAll()
         .requestMatchers("/api/admin/**").hasRole("ADMIN")

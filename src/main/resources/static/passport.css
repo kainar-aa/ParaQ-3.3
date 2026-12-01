@@ -1,0 +1,34 @@
+/* ParaQ Reader Passport. Scoped so StoryMode and normal reader are untouched. */
+.pq-home-teaser{margin:4px 0 45px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:25px 30px;background:linear-gradient(115deg,#274b3c,#476b53);color:#f6f3e9;border-radius:20px;overflow:hidden;box-shadow:0 12px 30px #223a2b20}
+.pq-home-teaser h2{color:#fff;font-family:Georgia,serif;margin:5px 0 6px;letter-spacing:-.02em}
+.pq-home-teaser p{margin:0;color:#e2e9df;font-size:.94rem}
+.pq-home-teaser .eyebrow{color:#d6c597}
+.pq-home-teaser button{background:#e7d9bb;color:#223e32;white-space:nowrap;font-weight:800;border-radius:12px;padding:12px 20px}
+.pq-hero{padding:clamp(21px,3vw,38px);color:#fcfaf1;border:1px solid #547864;border-radius:24px;background:radial-gradient(circle at 92% 4%,#69837077,transparent 35%),linear-gradient(125deg,#244634,#365a46);box-shadow:0 16px 35px #193e281c;margin-bottom:23px}
+.pq-hero h2{font:700 clamp(1.85rem,3vw,2.8rem)/1.12 Georgia,serif;margin:12px 0}
+.pq-hero p{color:#e1eadf;max-width:620px;margin-bottom:23px}
+.pq-hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.pq-overline{font-size:.72rem;letter-spacing:.18em;color:#dbd4a9;font-weight:800}
+.pq-level{border:1px solid #ffffff57;border-radius:50%;width:94px;height:94px;flex:none;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#ffffff15}
+.pq-level span{font-size:.7rem}.pq-level b{font-size:2.5rem;line-height:1}
+.pq-stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:630px;gap:12px}
+.pq-stats>div{padding:15px 17px;background:#ffffff15;border:1px solid #ffffff35;border-radius:14px}
+.pq-stats strong{display:block;font-size:1.7rem}.pq-stats small{font-size:.77rem;color:#e3e8dd}
+.pq-level-progress{margin-top:23px;height:10px;border-radius:8px;background:#ffffff3b;max-width:630px;overflow:hidden}
+.pq-level-progress>div{height:100%;border-radius:8px;background:#e2d19f;transition:width .25s ease}
+.pq-level-label{display:block;margin-top:8px;color:#e2e8db}
+.pq-columns{display:grid;grid-template-columns:1.05fr .95fr;gap:21px;align-items:start}
+.pq-section{padding:25px}.pq-section-heading{margin-bottom:22px}.pq-section h2{font:700 1.65rem/1.2 Georgia,serif;margin:7px 0}.pq-section-heading p{font-size:.89rem;color:var(--muted);margin:0}
+.pq-quests{display:grid;gap:11px}.pq-quest{border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px;background:var(--surface2)}
+.pq-quest.pq-done{border-color:color-mix(in srgb,#55836b 45%,var(--border))}
+.pq-quest-icon{width:45px;height:45px;flex:none;border:1px solid var(--border);display:grid;place-items:center;font-size:1.5rem;border-radius:12px;background:var(--surface)}
+.pq-quest-copy{flex:1;min-width:0}.pq-quest-copy strong{display:block;font-size:.91rem;line-height:1.3}.pq-quest-copy small{font-size:.75rem;color:var(--muted)}
+.pq-quest-progress{height:5px;overflow:hidden;border-radius:5px;background:var(--border);margin:9px 0 6px}.pq-quest-progress span{display:block;height:100%;border-radius:5px;background:#649371}
+.pq-quest-status{font-weight:bold;color:#719c7b;font-size:1.3rem}
+.pq-capsule-top{display:grid;gap:8px;margin:8px 0 20px}.pq-capsule-top label,.pq-capsule-form label{font-weight:750;font-size:.91rem}
+.pq-capsule-form{display:grid;gap:11px}.pq-capsule-form textarea{resize:vertical;min-height:135px}.pq-form-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}.pq-form-foot small{color:var(--muted)}
+.pq-locked,.pq-unlocked{padding:29px 20px;display:grid;gap:8px;place-items:center;min-height:170px;border:1px dashed var(--border);border-radius:15px;text-align:center;background:var(--surface2)}
+.pq-locked span,.pq-lock-icon{font-size:2.3rem}.pq-unlocked blockquote{margin:8px 0 0;text-align:left;width:100%;padding:16px;background:var(--surface);border-left:3px solid #689476;border-radius:9px;white-space:pre-wrap;overflow-wrap:anywhere}
+.pq-info{font-size:.78rem;color:var(--muted);margin:20px 0 0}
+@media(max-width:1000px){.pq-columns{grid-template-columns:1fr}}
+@media(max-width:650px){.pq-home-teaser{padding:20px;flex-direction:column;align-items:stretch;gap:15px}.pq-home-teaser h2{font-size:1.5rem}.pq-home-teaser button{width:100%}.pq-hero{border-radius:17px}.pq-stats{gap:6px}.pq-stats>div{padding:11px 8px}.pq-stats strong{font-size:1.4rem}.pq-stats small{font-size:.66rem}.pq-level{width:69px;height:69px}.pq-level b{font-size:1.9rem}.pq-level span{font-size:.58rem}.pq-section{padding:18px}.pq-quest{gap:9px}.pq-quest-icon{width:37px;height:37px}}

@@ -68,3 +68,19 @@ Static frontend syntax is checked with `node --check`; Java compilation/integrat
 Ескірген GitHub-тағы `QrScanner.java` пен `QrScannerTest.java` файлдарын жүктегенде міндетті түрде өшіру керек. Жаңа кодта ZXing тәуелділігі жоқ.
 
 **Тексерілгені:** Node.js көмегімен frontend JavaScript синтаксисі; SQL және Java кодтарының статикалық тексерулері. Бұл ортада Maven жоқ, сондықтан толық Java құрастыруы мен нақты Render дерекқорындағы миграция іске қосылып тексерілген жоқ.
+
+
+## ParaQ Passport + Quest + Time Capsule (3.5)
+
+This release adds an integrated reader passport at `/#passport`, accessible from the homepage, desktop navigation, and profile. StoryMode files and endpoints are unchanged.
+
+* **Passport**: automatically calculates XP, levels and milestones from real reading/borrowing/review/favorites activity. No AI or paid external API.
+* **Quest**: nine fixed one-time reading missions, automatically complete when the existing database activities satisfy the requirements. XP is recalculated from the current qualifying records (not a spendable balance).
+* **Time Capsule**: one private prediction per book, created before finishing it. Revealed automatically after online reading reaches 100% or a physical book has status `RETURNED`. The server does not disclose sealed predictions in the API.
+* New isolated Spring controller: `ReaderPassportController.java`; database table `reading_capsules`. The previous tables remain unchanged.
+* The existing StoryMode is left as it was. No new environment variables are required.
+* New API endpoints: `GET /api/passport/status`, `POST /api/passport/capsules/{bookId}` (authenticated + CSRF protected).
+
+**Deployment:** keep the existing Render service and PostgreSQL instance. Back up PostgreSQL before deploying. The first startup creates the additional table using `schema.sql`. No existing data is deliberately removed by this change.
+
+**Tests:** `mvn test` with Java 21. This runtime may not have Maven installed, so run the Maven tests via a machine with Maven or your CI before claiming production readiness.
