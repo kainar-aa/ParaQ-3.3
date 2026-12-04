@@ -10,7 +10,7 @@ const t=k=>translations[state.lang]?.[k]||translations.kk[k]||k;
 const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const localDate=d=>{const x=new Date(d+'T12:00:00');return new Intl.DateTimeFormat(state.lang==='kk'?'kk-KZ':state.lang==='ru'?'ru-RU':'en-US',{day:'numeric',month:'short',year:'numeric'}).format(x)};
 const dateOffset=n=>{const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-const title=b=>b['title_'+state.lang]||b.title;
+const title=b=>[b?.['title_'+state.lang],b?.title,b?.title_kk,b?.title_ru,b?.title_en].find(v=>typeof v==='string'&&v.trim())||({kk:'Атауы белгісіз',ru:'Без названия',en:'Untitled'}[state.lang]||'Untitled');
 // Genre codes remain stable in the database; only visible labels are localized.
 const genreNames={
   Classic:{kk:'Классика',ru:'Классика',en:'Classics'},
@@ -93,8 +93,13 @@ function go(page){
   renderCurrent();window.scrollTo({top:0,behavior:'instant'});location.hash=page;
 }
 function coverColor(b){const palette=['#7d8d78','#a98876','#718c91','#8d806c','#738267','#a58176','#8b8983'];return palette[Number(b.id)%palette.length]}
-function cover(b){const txt=esc(title(b)),auth=esc(b.author);const url=String(b.cover_url||'');
-  return `<div class="book-cover" style="--cover:${coverColor(b)}"><small>PARAQ • LIBRARY</small><b>${txt}</b><small>${auth}</small>${url.startsWith('https://')?`<img loading="lazy" alt="" src="${esc(url)}" onerror="this.remove()">`:''}</div>`;
+function cover(b){
+  const txt=esc(title(b)),auth=esc(b.author),url=String(b.cover_url||'');
+  const fallback=`<small>PARAQ • LIBRARY</small><b style="display:block;margin:16px 0">${txt}</b><small>${auth}</small>`;
+  if(url.startsWith('https://')){
+    return `<div class="book-cover" style="--cover:${coverColor(b)}"><img loading="lazy" alt="${txt}" src="${esc(url)}" style="z-index:2;object-fit:contain;background:var(--cover)" onerror="this.nextElementSibling.hidden=false;this.remove()"><div hidden>${fallback}</div></div>`;
+  }
+  return `<div class="book-cover" style="--cover:${coverColor(b)}">${fallback}</div>`;
 }
 function isRomeo(b){return String(b?.title||'').toLowerCase()==='romeo and juliet'}
 function card(b){const fav=state.favorites.some(f=>Number(f.id)===Number(b.id));return `<article class="book-card">
@@ -131,8 +136,9 @@ async function reserveBook(e){e.preventDefault();try{const day=e.target.elements
 function renderMyBooks(){
   document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('selected',x.dataset.tab===state.tab));
   if(state.tab==='electronic'){
-    let ids=state.progress.map(p=>Number(p.id)),items=state.books.filter(b=>ids.includes(Number(b.id)));
-    $('mybooks-content').innerHTML=items.length?`<div class="books-grid">${items.map(b=>card(b)).join('')}</div><div class="panel" style="margin-top:20px">${state.progress.map(p=>`<p><b>${esc(title(p))}</b> · ${Number(p.percentage)}% <button class="small-btn" data-action="read" data-id="${Number(p.id)}">${esc(t('read'))}</button></p>`).join('')}</div>`:empty('emptyReading');
+    const byId=new Map(state.books.filter(b=>b.online).map(b=>[Number(b.id),b]));
+    const reading=state.progress.map(p=>({p,b:byId.get(Number(p.id))})).filter(x=>x.b);
+    $('mybooks-content').innerHTML=reading.length?`<div class="books-grid">${reading.map(({b})=>card(b)).join('')}</div><div class="panel" style="margin-top:20px">${reading.map(({p,b})=>`<p><b>${esc(title(b))}</b> · ${Number(p.percentage)}% <button class="small-btn" data-action="read" data-id="${Number(b.id)}">${esc(t('read'))}</button></p>`).join('')}</div>`:empty('emptyReading');
   }else{
     const r=state.reservations.map(x=>`<tr><td><b>${esc(title(x))}</b><div class="mini muted">${esc(x.author)} · ${esc(t('reservationId'))}: ${Number(x.id)}</div></td><td>${esc(statusLabel(x.status))}</td><td>${esc(localDate(x.pickup_day))}</td><td>${x.due_day?esc(localDate(x.due_day)):'—'}</td><td>${['RESERVED','READY'].includes(x.status)?`<button class="small-btn" data-action="cancel-reservation" data-id="${x.id}">${esc(t('cancel'))}</button>`:''}${x.status==='ISSUED'&&!x.renewed?`<button class="small-btn" data-action="renew" data-id="${x.id}">${esc(t('renew'))}</button>`:''}</td></tr>`);
     const queue=state.waitlist.map(x=>`<div class="notice">${esc(title(x))} · ${esc(statusLabel(x.status))} ${x.status==='WAITING'?`<button class="small-btn" data-action="leave-waitlist" data-id="${x.id}">${esc(t('cancel'))}</button>`:''}</div>`).join('')||empty('emptyQueue');
