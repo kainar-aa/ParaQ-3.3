@@ -28,3 +28,34 @@ CREATE TABLE IF NOT EXISTS passport_read_activity (
 
 -- ParaQ 4.1: logical deletion keeps historical foreign keys and seed books intact.
 ALTER TABLE books ADD COLUMN IF NOT EXISTS portal_deleted_at TIMESTAMP NULL;
+
+-- ParaQ 4.2: reading completion is separate from physical return.
+CREATE TABLE IF NOT EXISTS passport_print_completion (
+ user_id BIGINT NOT NULL REFERENCES app_users(id),
+ book_id BIGINT NOT NULL REFERENCES books(id),
+ reservation_id BIGINT NOT NULL REFERENCES reservations(id),
+ completed_day DATE NOT NULL,
+ completed_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY(user_id,book_id)
+);
+ALTER TABLE reading_capsules ADD COLUMN IF NOT EXISTS reflection VARCHAR(2000) NULL;
+ALTER TABLE reading_capsules ADD COLUMN IF NOT EXISTS reflection_at TIMESTAMP NULL;
+CREATE TABLE IF NOT EXISTS passport_week_cursor (
+ user_id BIGINT PRIMARY KEY REFERENCES app_users(id),
+ last_week DATE NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ix_passport_activity_user_day ON passport_read_activity(user_id,activity_day);
+
+-- Password recovery requests never contain a password or expose an account to guests.
+CREATE TABLE IF NOT EXISTS portal_recovery_requests (
+ ticket VARCHAR(36) PRIMARY KEY,
+ username VARCHAR(40) NOT NULL,
+ contact VARCHAR(180) NOT NULL,
+ note VARCHAR(500) NOT NULL DEFAULT '',
+ source_hash VARCHAR(64) NOT NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ closed_at TIMESTAMP NULL,
+ closed_by BIGINT NULL REFERENCES app_users(id)
+);
+CREATE INDEX IF NOT EXISTS ix_recovery_source_time ON portal_recovery_requests(source_hash,created_at);
+CREATE INDEX IF NOT EXISTS ix_recovery_username_time ON portal_recovery_requests(username,created_at);

@@ -71,6 +71,29 @@ class PortalUpdateTest {
     Principal reader=account("portal_progress_reader","READER");long bid=online();
     activity.save(reader,bid,new ReaderActivityController.Progress(70,0));
     assertEquals(70,((Number)activity.save(reader,bid,new ReaderActivityController.Progress(20,0)).get("percentage")).intValue());
-    var status=passport.status(reader);assertEquals(3,((java.util.List<?>)status.get("weeklyQuests")).size());
+    var status=passport.status(reader);assertEquals(6,((java.util.List<?>)status.get("weeklyQuests")).size());
+    assertEquals(30,((java.util.List<?>)status.get("quests")).size());
+    assertEquals(50,status.get("missionPoolSize"));
+  }
+
+  @Test @Transactional void printCompletionUnlocksOwnCapsuleWithoutReturningBook(){
+    Principal reader=account("print_capsule_reader","READER"),other=account("print_capsule_other","READER");long bid=book();
+    passport.createCapsule(reader,bid,new ReaderPassportController.Prediction("A prediction before reading the book"));
+    assertThrows(ResponseStatusException.class,()->passport.finishPrint(reader,bid));
+    db.update("INSERT INTO reservations(user_id,book_id,pickup_day,due_day,status) VALUES(?,?,?,?,'ISSUED')",uid(reader),bid,java.sql.Date.valueOf(today()),java.sql.Date.valueOf(today().plusDays(14)));
+    assertThrows(ResponseStatusException.class,()->passport.finishPrint(other,bid));
+    passport.finishPrint(reader,bid);passport.finishPrint(reader,bid);
+    assertEquals("ISSUED",db.queryForObject("SELECT status FROM reservations WHERE user_id=? AND book_id=?",String.class,uid(reader),bid));
+    assertEquals(1,db.queryForObject("SELECT COUNT(*) FROM passport_print_completion WHERE user_id=? AND book_id=?",Integer.class,uid(reader),bid));
+    assertNotNull(db.queryForObject("SELECT opened_at FROM reading_capsules WHERE user_id=? AND book_id=?",java.sql.Timestamp.class,uid(reader),bid));
+    passport.reflection(reader,bid,new ReaderPassportController.Reflection("My final thoughts about the book"));
+    assertThrows(ResponseStatusException.class,()->passport.reflection(other,bid,new ReaderPassportController.Reflection("Not my capsule at all")));
+  }
+  @Test void recoveryPublicButAdministrationRestricted() throws Exception {
+    mvc.perform(post("/api/auth/recovery/request").with(csrf()).contentType("application/json").content("{\"username\":\"nonexistent_recovery_user\",\"contact\":\"example@example.com\"}"))
+      .andExpect(status().isOk()).andExpect(jsonPath("$.ticket").exists()).andExpect(jsonPath("$.status").value("PENDING"));
+    mvc.perform(get("/api/admin/recovery")).andExpect(status().isUnauthorized());
+    mvc.perform(get("/api/admin/recovery").with(user("reader").roles("READER"))).andExpect(status().isForbidden());
+    mvc.perform(post("/api/auth/recovery/request").contentType("application/json").content("{}" )).andExpect(status().isForbidden());
   }
 }
