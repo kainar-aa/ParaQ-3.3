@@ -47,7 +47,7 @@ public class SecurityConfig {
       .authorizeHttpRequests(a->a
         .requestMatchers("/","/index.html","/admin","/admin/","/librarian","/librarian/","/contact","/contact/","/portal.js","/portal.css","/app.js","/style.css","/story.js","/story.css","/passport.js","/passport.css","/favicon.ico","/favicon.png","/apple-touch-icon.png","/logo.png","/logo-256.png","/icon-192.png","/health","/error").permitAll()
         .requestMatchers(HttpMethod.GET,"/api/auth/csrf","/api/auth/me","/api/books","/api/books/*","/api/books/*/reviews").permitAll()
-        .requestMatchers(HttpMethod.POST,"/api/auth/register","/api/auth/recovery/request","/api/auth/recovery/status").permitAll()
+        .requestMatchers(HttpMethod.POST,"/api/auth/register","/api/auth/recovery/request").permitAll()
         .requestMatchers("/api/admin/**").hasRole("ADMIN")
         .requestMatchers("/api/staff/**").hasAnyRole("ADMIN","LIBRARIAN")
         .anyRequest().authenticated())

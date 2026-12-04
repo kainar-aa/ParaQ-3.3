@@ -91,7 +91,11 @@ class PortalUpdateTest {
   }
   @Test void recoveryPublicButAdministrationRestricted() throws Exception {
     mvc.perform(post("/api/auth/recovery/request").with(csrf()).contentType("application/json").content("{\"username\":\"nonexistent_recovery_user\",\"contact\":\"example@example.com\"}"))
-      .andExpect(status().isOk()).andExpect(jsonPath("$.ticket").exists()).andExpect(jsonPath("$.status").value("PENDING"));
+      .andExpect(status().isOk()).andExpect(jsonPath("$.ticket").doesNotExist()).andExpect(jsonPath("$.status").value("PENDING"));
+    mvc.perform(get("/contact")).andExpect(status().isOk());
+    mvc.perform(post("/api/auth/recovery/request").with(csrf()).contentType("application/json").content("{\"topic\":\"GENERAL\",\"contact\":\"guest@example.com\",\"note\":\"How can I borrow a book?\"}"))
+      .andExpect(status().isOk()).andExpect(jsonPath("$.ticket").doesNotExist());
+    mvc.perform(post("/api/auth/recovery/status").with(csrf()).contentType("application/json").content("{}" )).andExpect(status().isUnauthorized());
     mvc.perform(get("/api/admin/recovery")).andExpect(status().isUnauthorized());
     mvc.perform(get("/api/admin/recovery").with(user("reader").roles("READER"))).andExpect(status().isForbidden());
     mvc.perform(post("/api/auth/recovery/request").contentType("application/json").content("{}" )).andExpect(status().isForbidden());

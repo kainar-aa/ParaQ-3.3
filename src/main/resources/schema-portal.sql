@@ -59,3 +59,6 @@ CREATE TABLE IF NOT EXISTS portal_recovery_requests (
 );
 CREATE INDEX IF NOT EXISTS ix_recovery_source_time ON portal_recovery_requests(source_hash,created_at);
 CREATE INDEX IF NOT EXISTS ix_recovery_username_time ON portal_recovery_requests(username,created_at);
+
+-- ParaQ 4.3: guest support and password requests share the private admin inbox.
+ALTER TABLE portal_recovery_requests ADD COLUMN IF NOT EXISTS topic VARCHAR(12) NOT NULL DEFAULT 'PASSWORD';
