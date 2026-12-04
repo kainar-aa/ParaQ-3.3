@@ -25,3 +25,6 @@ CREATE TABLE IF NOT EXISTS passport_read_activity (
  last_tick_ms BIGINT NOT NULL DEFAULT 0,
  PRIMARY KEY(user_id,activity_day,book_id)
 );
+
+-- ParaQ 4.1: logical deletion keeps historical foreign keys and seed books intact.
+ALTER TABLE books ADD COLUMN IF NOT EXISTS portal_deleted_at TIMESTAMP NULL;
