@@ -1,321 +1,952 @@
-'use strict';
-const translations = {
-  kk:{passportNav:'Оқырман паспорты',passportOpen:'Паспортты ашу →',passportHeroTitle:'Әр кітап — жаңа жетістік',passportHeroDesc:'Оқы, миссия орында, кітаптың соңын болжа және жетістік жина.',themeSoft:'Жұмсақ бейтарап режим',themeLightShort:'Күн',themeDarkShort:'Түн',themeSoftShort:'Жұмсақ',readerSepia:'Қағаз',readerLight:'Жарық',readerDark:'Түнгі',hybrid:'Қағаз + электронды',brandSub:'электронды кітапхана',home:'Басты бет',catalog:'Каталог',online:'Онлайн оқу',favorites:'Таңдаулылар',mybooks:'Менің кітаптарым',account:'Жеке кабинет',login:'Кіру',logout:'Шығу',register:'Тіркелу',heroKicker:'КІТАП ОҚУҒА ЖАҢА КӨЗҚАРАС',heroTitle:'Әр кітап — жаңа әлемге ашылған парақ',heroDesc:'Кітапты табыңыз, онлайн оқыңыз немесе кітапханадан алып кетуге броньдаңыз.',viewBooks:'Кітаптарды қарау',startReading:'Онлайн оқу',featureFind:'Қажетті кітапты табыңыз',featureReserve:'Күн таңдап броньдаңыз',featureRead:'Өзіңізге ыңғайлы оқыңыз',collection:'БІЗДІҢ ҚОР',popular:'Кітаптар топтамасы',allBooks:'Барлық кітаптар →',catalogHint:'Физикалық және электронды кітаптарды бір жерден іздеңіз.',filters:'Сүзгілер',search:'Іздеу',searchPlace:'Атауы, авторы, жанры...',kind:'Кітап түрі',all:'Барлығы',physical:'Қағаз кітаптар',electronic:'Электронды кітаптар',genre:'Жанр',bookLang:'Кітап тілі',libraryReader:'PARAQ READER',onlineHint:'Электронды файлдары бар кітаптар. Мәтін мен қаріп өзіңізге ыңғайланады.',favoritesHint:'Кейін оқитын кітаптарыңыз осы жерде сақталады.',mybooksHint:'Броньдар, кезек және оқу прогресі',accountHint:'Аккаунт және кітап алуға қажетті байланыс ақпараты.',profile:'Профиль',fullName:'Аты-жөні',email:'Электронды пошта',phone:'Телефон',address:'Мекенжай (міндетті емес)',profileNotice:'Қағаз кітапты броньдау үшін телефон нөмірі қажет. ЖСН сұралмайды.',save:'Сақтау',security:'Қауіпсіздік',oldPassword:'Қазіргі пароль',newPassword:'Жаңа пароль (6+)',changePassword:'Пароль өзгерту',readingStats:'Оқу статистикасы',staffPanel:'Кітапханашы панелі',staffHint:'Броньдар, кітап беру және қайтару',issue:'Кітап беру',returnBook:'Кітапты қайтару',condition:'Кітап жағдайы',good:'Жақсы',damaged:'Бүлінген',lost:'Жоғалған',reservations:'Броньдар',reservationId:'Бронь нөмірі',adminPanel:'Басқару панелі',adminHint:'Кітаптар, пайдаланушылар, қызметкерлер және есептер',dashboard:'Шолу',manageBooks:'Кітаптарды басқару',manageUsers:'Пайдаланушылар',manageStaff:'Қызметкерлер',reports:'Есептер',logs:'Әрекеттер журналы',footer:'Кітапхана және онлайн оқу жүйесі',notifications:'Хабарламалар',markRead:'Оқылды',username:'Логин',password:'Пароль',reserve:'Броньдау',pickupDay:'Алып кету күні',reserveHint:'Бүгін, ертең немесе бүрсігүні таңдаңыз. Кітап таңдалған күні жұмыс уақыты ішінде беріледі.',confirmReserve:'Броньды растау',onlineShort:'Оқу',favoritesShort:'Сақталған',available:'Бос дана',copies:'Дана',author:'Автор',read:'Оқу',more:'Толығырақ',reserveNow:'Броньдау',waitlist:'Кезекке тұру',waitlistTitle:'Күту тізімі',reviews:'Пікірлер',rate:'Бағалау',noBooks:'Кітаптар табылмады',emptyFavorites:'Сақталған кітаптар жоқ',emptyReservations:'Әзірге бронь жоқ',emptyReading:'Сіз әлі электронды кітап оқымағансыз',emptyNotifications:'Жаңа хабарлама жоқ',emptyQueue:'Күту тізімі бос',loginNeeded:'Алдымен аккаунтқа кіріңіз',saved:'Сақталды',done:'Орындалды',failed:'Қате шықты',loading:'Жүктелуде...',physicalTab:'Физикалық кітаптар',electronicTab:'Электронды кітаптар',date:'Күні',status:'Мәртебе',cancel:'Бас тарту',renew:'Мерзімін ұзарту',queue:'Кезек',back:'Артқа',readPercent:'Оқылды',noAccess:'Бұл бөлімге рұқсат жоқ',accountCreated:'Аккаунт жасалды. Енді кіріңіз.',passwordChanged:'Пароль өзгерді. Қайта кіріңіз.',contactRequired:'Алдымен профильге телефон нөмірін қосыңыз',fileMissing:'Электронды файл жоқ',progressSaved:'Оқу барысы сақталды',addBook:'Кітап қосу',edit:'Өзгерту',upload:'Файл жүктеу',archive:'Архивке жіберу',public:'Көрінетін',name:'Атауы',langTitle:'Атау аудармалары',titleKk:'Қазақша атауы',titleRu:'Орысша атауы',titleEn:'Ағылшынша атауы',description:'Сипаттама',coverUrl:'Мұқаба суретінің HTTPS сілтемесі',bookCount:'Кітаптар',users:'Пайдаланушылар',activeLoans:'Белсенді броньдар',staff:'Қызметкерлер',completedLoans:'Қайтарылған',addStaff:'Қызметкер қосу',ban:'Бұғаттау',unban:'Ашу',deleteAccount:'Аккаунтты жою',days:'Күн саны',banTemporary:'Уақытша блок',banForever:'Тұрақты блок',confirm:'Осы әрекетті растайсыз ба?',details:'Мәлімет',created:'Тіркелген',active:'Белсенді',blocked:'Бұғатталған',waiting:'Күтіп тұр',filename:'TXT / PDF / EPUB',progress:'Прогресс',view:'Көру',apply:'Қолдану',rating:'Рейтинг',reviewPlace:'Кітап туралы пікір жазыңыз...',rateSave:'Пікірді сақтау',endReader:'Оқуды аяқтау',passwordHint:'Кемінде 6 таңба',staffNav:'Қызметкер панелі',adminNav:'Басқару',totalFound:'Кітап саны',accountRequired:'Тіркелу қажет',emptyTable:'Әзірше жазба жоқ',kazakh:'Қазақша',russian:'Орысша',english:'Ағылшынша',themeSystem:'Жүйелік режим: құрылғы баптауларына сәйкес',themeLight:'Күндізгі режим',themeDark:'Түнгі режим',themeSepia:'Қағаз түсті режим',invalidCredentials:'Логин немесе пароль қате'},
-  ru:{passportNav:'Паспорт читателя',passportOpen:'Открыть паспорт →',passportHeroTitle:'Каждая книга — новое достижение',passportHeroDesc:'Читай, выполняй миссии, предсказывай концовки и собирай достижения.',themeSoft:'Мягкая нейтральная тема',themeLightShort:'День',themeDarkShort:'Ночь',themeSoftShort:'Мягкая',readerSepia:'Бумага',readerLight:'Светлая',readerDark:'Тёмная',hybrid:'Бумага + электронная',brandSub:'электронная библиотека',home:'Главная',catalog:'Каталог',online:'Читать онлайн',favorites:'Избранное',mybooks:'Мои книги',account:'Личный кабинет',login:'Войти',logout:'Выйти',register:'Регистрация',heroKicker:'НОВЫЙ ВЗГЛЯД НА ЧТЕНИЕ',heroTitle:'Каждая книга — дверь в новый мир',heroDesc:'Находите книги, читайте онлайн или бронируйте для получения в библиотеке.',viewBooks:'Смотреть книги',startReading:'Читать онлайн',featureFind:'Найдите нужную книгу',featureReserve:'Забронируйте на дату',featureRead:'Читайте с комфортом',collection:'НАША КОЛЛЕКЦИЯ',popular:'Подборка книг',allBooks:'Все книги →',catalogHint:'Бумажные и электронные книги в одном каталоге.',filters:'Фильтры',search:'Поиск',searchPlace:'Название, автор, жанр...',kind:'Тип книги',all:'Все',physical:'Бумажные книги',electronic:'Электронные книги',genre:'Жанр',bookLang:'Язык книги',libraryReader:'PARAQ READER',onlineHint:'Книги с доступными файлами. Удобный размер шрифта и фон.',favoritesHint:'Сохранённые книги для чтения в будущем.',mybooksHint:'Бронирования, очередь и прогресс чтения',accountHint:'Аккаунт и контактные данные для получения книг.',profile:'Профиль',fullName:'ФИО',email:'Электронная почта',phone:'Телефон',address:'Адрес (необязательно)',profileNotice:'Для бронирования бумажной книги нужен номер телефона. ИИН не требуется.',save:'Сохранить',security:'Безопасность',oldPassword:'Текущий пароль',newPassword:'Новый пароль (6+)',changePassword:'Сменить пароль',readingStats:'Статистика чтения',staffPanel:'Панель сотрудника',staffHint:'Брони, выдача и возврат',issue:'Выдать книгу',returnBook:'Принять возврат',condition:'Состояние книги',good:'Хорошее',damaged:'Повреждена',lost:'Утеряна',reservations:'Брони',reservationId:'Номер брони',adminPanel:'Панель управления',adminHint:'Книги, пользователи, сотрудники и отчёты',dashboard:'Обзор',manageBooks:'Управление книгами',manageUsers:'Пользователи',manageStaff:'Сотрудники',reports:'Отчёты',logs:'Журнал действий',footer:'Библиотека и чтение онлайн',notifications:'Уведомления',markRead:'Прочитано',username:'Логин',password:'Пароль',reserve:'Бронирование',pickupDay:'Дата получения',reserveHint:'Выберите сегодня, завтра или послезавтра. Книгу нужно получить в рабочие часы.',confirmReserve:'Подтвердить бронь',onlineShort:'Читать',favoritesShort:'Сохранено',available:'Доступно',copies:'Экземпляры',author:'Автор',read:'Читать',more:'Подробнее',reserveNow:'Забронировать',waitlist:'Встать в очередь',waitlistTitle:'Очередь',reviews:'Отзывы',rate:'Оценить',noBooks:'Книги не найдены',emptyFavorites:'Нет избранных книг',emptyReservations:'Пока нет броней',emptyReading:'Вы пока не читали электронные книги',emptyNotifications:'Нет новых уведомлений',emptyQueue:'Очередь пуста',loginNeeded:'Сначала войдите в аккаунт',saved:'Сохранено',done:'Выполнено',failed:'Произошла ошибка',loading:'Загрузка...',physicalTab:'Бумажные книги',electronicTab:'Электронные книги',date:'Дата',status:'Статус',cancel:'Отменить',renew:'Продлить',queue:'Очередь',back:'Назад',readPercent:'Прочитано',noAccess:'Нет доступа к этому разделу',accountCreated:'Аккаунт создан. Теперь войдите.',passwordChanged:'Пароль изменён. Войдите снова.',contactRequired:'Сначала добавьте телефон в профиль',fileMissing:'Файл электронной книги отсутствует',progressSaved:'Прогресс сохранён',addBook:'Добавить книгу',edit:'Изменить',upload:'Загрузить файл',archive:'В архив',public:'Опубликована',name:'Название',langTitle:'Переводы названия',titleKk:'Название на казахском',titleRu:'Название на русском',titleEn:'Название на английском',description:'Описание',coverUrl:'HTTPS-ссылка на обложку',bookCount:'Книг',users:'Пользователи',activeLoans:'Активные брони',staff:'Сотрудники',completedLoans:'Возвращено',addStaff:'Добавить сотрудника',ban:'Заблокировать',unban:'Разблокировать',deleteAccount:'Удалить аккаунт',days:'Количество дней',banTemporary:'Временная блокировка',banForever:'Постоянная блокировка',confirm:'Подтвердите действие?',details:'Детали',created:'Дата регистрации',active:'Активный',blocked:'Заблокирован',waiting:'Ожидает',filename:'TXT / PDF / EPUB',progress:'Прогресс',view:'Просмотр',apply:'Применить',rating:'Рейтинг',reviewPlace:'Напишите отзыв о книге...',rateSave:'Сохранить отзыв',endReader:'Завершить чтение',passwordHint:'Минимум 6 символов',staffNav:'Панель сотрудника',adminNav:'Управление',totalFound:'Книг найдено',accountRequired:'Нужна регистрация',emptyTable:'Нет записей',kazakh:'Казахский',russian:'Русский',english:'Английский',themeSystem:'Системная тема: по настройкам устройства',themeLight:'Дневной режим',themeDark:'Ночной режим',themeSepia:'Книжный режим',invalidCredentials:'Неверный логин или пароль'},
-  en:{passportNav:'Reader Passport',passportOpen:'Open passport →',passportHeroTitle:'Every book is a new achievement',passportHeroDesc:'Read, finish quests, predict endings and earn achievements.',themeSoft:'Soft neutral theme',themeLightShort:'Day',themeDarkShort:'Night',themeSoftShort:'Soft',readerSepia:'Paper',readerLight:'Light',readerDark:'Dark',hybrid:'Print + eBook',brandSub:'digital library',home:'Home',catalog:'Catalog',online:'Read online',favorites:'Favorites',mybooks:'My books',account:'My account',login:'Log in',logout:'Log out',register:'Register',heroKicker:'A BETTER WAY TO READ',heroTitle:'Every book opens a new world',heroDesc:'Discover books, read online, or reserve a copy to collect at the library.',viewBooks:'Explore books',startReading:'Read online',featureFind:'Find your next book',featureReserve:'Pick a collection day',featureRead:'Read in comfort',collection:'OUR COLLECTION',popular:'Featured books',allBooks:'All books →',catalogHint:'Physical and electronic books in one catalog.',filters:'Filters',search:'Search',searchPlace:'Title, author, genre...',kind:'Book type',all:'All',physical:'Physical books',electronic:'E-books',genre:'Genre',bookLang:'Book language',libraryReader:'PARAQ READER',onlineHint:'Books with available files. Adjustable font and background.',favoritesHint:'Books you saved for later.',mybooksHint:'Reservations, waitlist, and reading progress',accountHint:'Your account and contact details for collecting books.',profile:'Profile',fullName:'Full name',email:'Email',phone:'Phone',address:'Address (optional)',profileNotice:'A phone number is needed to reserve physical books. National ID is not required.',save:'Save',security:'Security',oldPassword:'Current password',newPassword:'New password (6+)',changePassword:'Change password',readingStats:'Reading stats',staffPanel:'Staff panel',staffHint:'Reservations, issuing and returns',issue:'Issue book',returnBook:'Return book',condition:'Book condition',good:'Good',damaged:'Damaged',lost:'Lost',reservations:'Reservations',reservationId:'Reservation ID',adminPanel:'Admin panel',adminHint:'Books, readers, staff and reports',dashboard:'Overview',manageBooks:'Manage books',manageUsers:'Readers',manageStaff:'Staff',reports:'Reports',logs:'Activity log',footer:'Library and online reading',notifications:'Notifications',markRead:'Mark read',username:'Username',password:'Password',reserve:'Reserve',pickupDay:'Pickup date',reserveHint:'Choose today, tomorrow or the day after. Collect during library hours.',confirmReserve:'Confirm reservation',onlineShort:'Read',favoritesShort:'Saved',available:'Available',copies:'Copies',author:'Author',read:'Read',more:'Details',reserveNow:'Reserve',waitlist:'Join waitlist',waitlistTitle:'Waitlist',reviews:'Reviews',rate:'Rate',noBooks:'No books found',emptyFavorites:'No saved books yet',emptyReservations:'No reservations yet',emptyReading:'You have not started reading',emptyNotifications:'No new notifications',emptyQueue:'No books on the waitlist',loginNeeded:'Please log in first',saved:'Saved',done:'Done',failed:'Something went wrong',loading:'Loading...',physicalTab:'Physical books',electronicTab:'E-books',date:'Date',status:'Status',cancel:'Cancel',renew:'Renew',queue:'Waitlist',back:'Back',readPercent:'Read',noAccess:'You do not have access',accountCreated:'Account created. Log in now.',passwordChanged:'Password changed. Log in again.',contactRequired:'Add a phone number to your profile first',fileMissing:'Electronic book file missing',progressSaved:'Reading progress saved',addBook:'Add book',edit:'Edit',upload:'Upload file',archive:'Archive',public:'Published',name:'Title',langTitle:'Title translations',titleKk:'Kazakh title',titleRu:'Russian title',titleEn:'English title',description:'Description',coverUrl:'HTTPS cover URL',bookCount:'Books',users:'Readers',activeLoans:'Active reservations',staff:'Staff',completedLoans:'Returned',addStaff:'Add staff',ban:'Ban',unban:'Unban',deleteAccount:'Delete account',days:'Number of days',banTemporary:'Temporary ban',banForever:'Permanent ban',confirm:'Confirm this action?',details:'Details',created:'Joined',active:'Active',blocked:'Blocked',waiting:'Waiting',filename:'TXT / PDF / EPUB',progress:'Progress',view:'View',apply:'Apply',rating:'Rating',reviewPlace:'Write a review...',rateSave:'Save review',endReader:'Finish reading',passwordHint:'At least 6 characters',staffNav:'Staff panel',adminNav:'Admin',totalFound:'Books found',accountRequired:'Registration required',emptyTable:'No records',kazakh:'Kazakh',russian:'Russian',english:'English',themeSystem:'System theme: follows device settings',themeLight:'Day mode',themeDark:'Night mode',themeSepia:'Paper mode',invalidCredentials:'Incorrect username or password'}
+"use strict";
+const $ = (s) => document.querySelector(s),
+  app = $("#app"),
+  modal = $("#modal");
+let lang = localStorage.getItem("qor-lang") || "kk",
+  theme = localStorage.getItem("qor-theme") || "light",
+  user = null,
+  csrf = "",
+  csrfHeader = "X-CSRF-TOKEN",
+  products = [],
+  staffProducts = [],
+  orders = [],
+  page = "home",
+  detailId = null,
+  filters = {
+    q: "",
+    brand: "",
+    storage: "",
+    max: "",
+    sort: "default",
+    available: false,
+  };
+function load(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+let cart = load("qor-cart", {}),
+  favorites = load("qor-favorites", []);
+if (!cart || typeof cart !== "object" || Array.isArray(cart)) cart = {};
+if (!Array.isArray(favorites)) favorites = [];
+const t = (k) => (words[k] || [k, k, k])[{ kk: 0, ru: 1, en: 2 }[lang] ?? 0];
+const esc = (v) =>
+  String(v ?? "").replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+const money = (n) => Number(n || 0).toLocaleString("ru-RU") + " ₸";
+const date = (v) =>
+  v
+    ? new Date(v).toLocaleString(
+        lang === "kk" ? "kk-KZ" : lang === "ru" ? "ru-RU" : "en-GB",
+      )
+    : "—";
+const safeUrl = (v) =>
+  typeof v === "string" &&
+  (/^https:\/\//.test(v) ||
+    /^\/api\/images\/\d+$/.test(v) ||
+    v === "/img/iphone16promax.webp" ||
+    /^\/img\/phone-\d{2}\.svg$/.test(v))
+    ? v
+    : "/img/phone-01.svg";
+const role = () =>
+  user?.role === "MANAGER"
+    ? "manager"
+    : user?.role === "WAREHOUSE"
+      ? "warehouse"
+      : "";
+const countCart = () =>
+  Object.values(cart).reduce((s, n) => s + Number(n || 0), 0);
+function persist() {
+  if (user) {
+    queueStateSave();
+    return;
+  }
+  localStorage.setItem("qor-cart", JSON.stringify(cart));
+  localStorage.setItem("qor-favorites", JSON.stringify(favorites));
+  localStorage.setItem("qor-recent", JSON.stringify(recent));
+}
+function applyTheme() {
+  document.documentElement.lang = lang;
+  document.body.dataset.portal = role() === "manager" ? "admin" : role() === "warehouse" ? "staff" : "shop";
+  document.documentElement.dataset.theme =
+    theme === "system"
+      ? matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light"
+      : theme;
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener(
+  "change",
+  applyTheme,
+);
+function toast(msg, error = false) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.className = error ? "error" : "";
+  el.style.display = "block";
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => (el.style.display = "none"), 4200);
+}
+async function api(path, method = "GET", data) {
+  const opts = { method, headers: {} };
+  if (method !== "GET") {
+    opts.headers[csrfHeader] = csrf;
+    if (data !== undefined) {
+      opts.headers["Content-Type"] = "application/json";
+      opts.body = JSON.stringify(data);
+    }
+  }
+  const r = await fetch("/api" + path, opts);
+  if (!r.ok) {
+    let msg =
+      r.status === 403
+        ? t("denied")
+        : r.status === 401
+          ? t("unauthorized")
+          : t("error");
+    try {
+      const j = await r.json();
+      if (j.error && Object.hasOwn(words, j.error)) msg = t(j.error);
+      else if (j.error && lang === "en") msg = j.error;
+    } catch {}
+    throw new Error(msg);
+  }
+  return r.status === 204 ? null : r.json();
+}
+async function session() {
+  let s;
+  try {
+    s = await api("/session");
+  } catch (e) {
+    s = await api("/session");
+  }
+  csrf = s.csrf;
+  csrfHeader = s.header;
+  user = s.user;
+  await syncAccount();
+  return s;
+}
+function button(label, act, id = "", cls = "", disabled = false) {
+  return `<button type="button" class="${cls}" data-act="${act}" data-id="${esc(id)}" ${disabled ? "disabled" : ""}>${esc(t(label))}</button>`;
+}
+function brand() {
+  return `<button type="button" class="brand" data-act="nav" data-id="${role() ? "dashboard" : "home"}"><span class="logo-mark"><img src="/logo.svg" alt=""></span><span>QOR Mobile</span></button>`;
+}
+function tools() {
+  return `<div class="tools"><select id="lang" aria-label="Language"><option value="kk" ${lang === "kk" ? "selected" : ""}>Қаз</option><option value="ru" ${lang === "ru" ? "selected" : ""}>Рус</option><option value="en" ${lang === "en" ? "selected" : ""}>Eng</option></select><select id="theme" aria-label="Theme">${["Light", "Dark", "Soft", "System"].map((x) => `<option value="${x.toLowerCase()}" ${theme === x.toLowerCase() ? "selected" : ""}>${t("theme" + x)}</option>`).join("")}</select></div>`;
+}
+function nav(k) {
+  return `<button type="button" class="${page === k ? "active" : ""}" data-act="nav" data-id="${k}">${esc(t(k))}${k === "cart" && countCart() ? ` (${countCart()})` : ""}</button>`;
+}
+const navIcons = {
+  home: '<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>',
+  catalog: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  favorites: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>',
+  cart: '<path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="21" r="1"/><circle cx="18" cy="21" r="1"/>',
+  track: '<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M12 5v5"/>',
+  profile: '<circle cx="12" cy="8" r="3.5"/><path d="M4 21c.5-5 4-7 8-7s7.5 2 8 7"/>',
+  notifications: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/>',
+  support: '<path d="M21 11a9 9 0 0 1-9 9H4l2-4a9 9 0 1 1 15-5Z"/><path d="M8 11h8"/>'
 };
-const state={lang:localStorage.getItem('paraq-lang')||'kk',theme:({sepia:'soft',system:'soft'}[localStorage.getItem('paraq-theme')]||localStorage.getItem('paraq-theme')||'light'),user:null,books:[],favorites:[],reservations:[],waitlist:[],progress:[],notices:[],page:'home',tab:'physical',admin:'dashboard',csrf:'',csrfHeader:'X-XSRF-TOKEN',chosenBook:0,readerBook:0,readerPercent:0,readerSize:Number(localStorage.getItem('paraq-reader-size')||20),readerTheme:localStorage.getItem('paraq-reader-theme')||'sepia',authTab:'login',adminBooks:[]};
-const $=id=>document.getElementById(id);
-const t=k=>translations[state.lang]?.[k]||translations.kk[k]||k;
-const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const localDate=d=>{const x=new Date(d+'T12:00:00');return new Intl.DateTimeFormat(state.lang==='kk'?'kk-KZ':state.lang==='ru'?'ru-RU':'en-US',{day:'numeric',month:'short',year:'numeric'}).format(x)};
-const dateOffset=n=>{const d=new Date();d.setDate(d.getDate()+n);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-const title=b=>[b?.['title_'+state.lang],b?.title,b?.title_kk,b?.title_ru,b?.title_en].find(v=>typeof v==='string'&&v.trim())||({kk:'Атауы белгісіз',ru:'Без названия',en:'Untitled'}[state.lang]||'Untitled');
-// Genre codes remain stable in the database; only visible labels are localized.
-const genreNames={
-  Classic:{kk:'Классика',ru:'Классика',en:'Classics'},
-  Detective:{kk:'Детектив',ru:'Детектив',en:'Detective'},
-  Education:{kk:'Білім беру',ru:'Образование',en:'Education'},
-  ShortStory:{kk:'Қысқа әңгіме',ru:'Короткий рассказ',en:'Short story'},
-  Novel:{kk:'Роман',ru:'Роман',en:'Novel'},
-  Fiction:{kk:'Көркем әдебиет',ru:'Художественная литература',en:'Fiction'},
-  Fantasy:{kk:'Фэнтези',ru:'Фэнтези',en:'Fantasy'},
-  History:{kk:'Тарих',ru:'История',en:'History'},
-  Poetry:{kk:'Поэзия',ru:'Поэзия',en:'Poetry'},
-  Science:{kk:'Ғылым',ru:'Наука',en:'Science'},
-  Other:{kk:'Басқа',ru:'Другое',en:'Other'}
+function navIcon(k) { return `<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${navIcons[k] || navIcons.profile}</svg>`; }
+function iconNav(k, icon = k, cls = "icon-btn") { return `<button type="button" class="${cls} ${page === k ? "active" : ""}" data-act="nav" data-id="${k}" title="${esc(t(k))}" aria-label="${esc(t(k))}">${navIcon(icon)}</button>`; }
+function shopShell(body) {
+  const links = ["home", "catalog", "favorites", "cart", "track"];
+  app.innerHTML = `<header class="top"><div class="top-inner">${brand()}<nav aria-label="${esc(t("catalog"))}">${links.map(nav).join("")}</nav><div class="head-actions">${iconNav(user ? "notifications" : "support", user ? "notifications" : "support")}${tools()}${user ? iconNav("profile", "profile", "icon-btn profile-short") : button("login", "nav", "login", "primary login-short")}</div></div></header><main class="wrap page-enter">${body}</main><footer><b>QOR Mobile</b><span>${t("shopSubtitle")}</span><div>${button("about", "nav", "about", "small")} ${button("support", "nav", "support", "small")}</div></footer><nav class="mobile-nav" aria-label="${esc(t("catalog"))}">${[...links, user ? "profile" : "login"].map(k => `<button type="button" class="${page === k ? "active" : ""}" data-act="nav" data-id="${k}">${navIcon(k)}<small>${esc(t(k))}${k === "cart" && countCart() ? ` (${countCart()})` : ""}</small></button>`).join("")}</nav>`;
+}
+function stockPill(p) {
+  return `<span class="pill ${p.available <= (p.low_threshold ?? 5) ? "low" : ""}">${p.available > 0 ? `${t("inStock")} · ${p.available} ${t("pcs")}` : t("out")}</span>`;
+}
+function productCard(p) {
+  return `<article class="product"><button type="button" class="cover-open" data-act="detail" data-id="${p.id}" aria-label="${esc(p.name)}"><img class="image" src="${esc(safeUrl(p.image))}" alt="${esc(p.name)}" loading="lazy"></button><button class="fav ${favorites.includes(p.id) ? "active" : ""}" type="button" data-act="favorite" data-id="${p.id}" aria-label="${t("favorites")}">${favorites.includes(p.id) ? "♥" : "♡"}</button><div class="muted">${esc(p.brand)} · ${esc(p.storage)}</div><h3 data-act="detail" data-id="${p.id}">${esc(p.name)}</h3>${stockPill(p)}<div class="money">${money(p.price)}</div><div class="bottom">${button("details", "detail", p.id)}${button("addCart", "add", p.id, "primary", p.available < 1)}</div></article>`;
+}
+function grid(ps) {
+  return ps.length
+    ? `<div class="grid">${ps.map(productCard).join("")}</div>`
+    : `<div class="empty">${t("empty")}</div>`;
+}
+function home() {
+  return `<section class="hero"><div class="hero-copy"><div class="eyebrow">${t("heroKicker")}</div><h1>${t("hero")}</h1><p>${t("heroText")}</p><div class="hero-buttons">${button("browsePhones", "nav", "catalog", "primary")}${button("track", "nav", "track")}</div><form data-form="homeSearch" class="hero-search"><input aria-label="${t("search")}" name="q" placeholder="${t("storeSearch")}">${formButton("applySearch")}</form></div><div class="hero-art" aria-hidden="true"><span class="art-circle"></span><div class="floating-phone phone-one"><img src="/img/phone-01.svg" alt=""></div><div class="floating-phone phone-two"><img src="/img/iphone16promax.webp" alt=""></div><div class="floating-phone phone-three"><img src="/img/phone-07.svg" alt=""></div></div></section><div class="value-row">${["stepFind", "stepOrder", "stepReceive"].map((k,i)=>`<div><b>0${i+1}</b><span>${t(k)}</span></div>`).join("")}</div><div class="shop-teaser"><div><span class="eyebrow">QOR MOBILE</span><h2>${t("brands")}</h2><nav class="brands" aria-label="${t("brands")}">${facets.brand.map(brandLink).join("")}</nav></div>${button("catalog", "nav", "catalog", "primary")}</div><div class="section-head collection-head"><div><span class="eyebrow">${t("collection")}</span><h2>${t("new")}</h2></div>${button("browsePhones", "nav", "catalog", "link-btn")}</div>${grid(newest)}${popular.length ? `<div class="section-head collection-head"><h2>${t("popular")}</h2></div>${grid(popular)}` : ""}`;
+}
+function option(v, label, selected) {
+  return `<option value="${esc(v)}" ${selected ? "selected" : ""}>${esc(label)}</option>`;
+}
+function catalog() {
+  return catalogView();
+}
+function catalogGrid() {
+  return grid(products);
+}
+function productDetail() {
+  let p = products.find((x) => x.id === detailId);
+  if (!p) return `<div class="empty">${t("empty")}</div>`;
+  return `${button("back", "nav", "catalog")}<div class="detail panel"><img src="${esc(safeUrl(p.image))}" alt="${esc(p.name)}"><div><div class="muted">${esc(p.sku)} · ${esc(p.brand)}</div><h1>${esc(p.name)}</h1><p>${esc(p.description)}</p>${stockPill(p)}<p class="money">${money(p.price)}</p><div class="spec">${[
+    "storage",
+    "ram",
+    "color",
+    "display",
+    "chip",
+    "camera",
+    "os",
+    "warranty",
+    "box_contents",
+  ]
+    .filter((k) => p[k])
+    .map((k) => `<div class="muted">${t(k)}</div><div>${esc(p[k])}</div>`)
+    .join(
+      "",
+    )}</div><p>${p.source_url?.startsWith("https://") ? `<a href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">${t("source_url")}</a>` : ""}</p><label>${t("quantity")}<input id="detailqty" type="number" min="1" max="${p.available}" value="1" ${p.available < 1 ? "disabled" : ""}></label><div class="section-head">${button("addCart", "addDetail", p.id, "primary", p.available < 1)}${button("buy", "buyDetail", p.id, "", p.available < 1)}${button("favorites", "favorite", p.id)}</div></div></div>`;
+}
+function field(k, value = "", type = "text", required = true) {
+  return `<label>${t(k)}<input name="${k}" type="${type}" value="${esc(value)}" ${required ? "required" : ""} ${type === "password" ? (k === "old" ? 'maxlength="72" autocomplete="current-password"' : 'minlength="6" maxlength="72" autocomplete="new-password"') : ""} ${type === "number" ? 'min="0" step="1"' : ""}></label>`;
+}
+function formButton(k = "save") {
+  return `<button class="primary" type="submit">${t(k)}</button>`;
+}
+function cartPage() {
+  let rows = Object.entries(cart)
+    .map(([id, n]) => ({
+      p: products.find((x) => x.id === Number(id)),
+      n: Number(n),
+    }))
+    .filter((x) => x.p && x.n > 0);
+  let total = rows.reduce((s, x) => s + x.p.price * x.n, 0);
+  return `<h1>${t("cart")}</h1>${!rows.length ? `<div class="panel empty">${t("empty")}</div>` : `<div class="split"><div class="panel">${rows.map(({ p, n }) => `<div class="line"><img src="${esc(safeUrl(p.image))}" alt=""><div class="grow"><b>${esc(p.name)}</b><div class="muted">${money(p.price)} · ${t("available")}: ${p.available}</div>${n > p.available ? `<span class="warn">${t("stockError")}</span>` : ""}</div><div class="rowbuttons"><button data-act="minus" data-id="${p.id}">−</button><b>${n}</b><button data-act="plus" data-id="${p.id}" ${n >= p.available ? "disabled" : ""}>+</button></div><b>${money(p.price * n)}</b>${button("remove", "remove", p.id, "small")}</div>`).join("")}<div class="section-head"><b>${t("total")}</b><span class="money">${money(total)}</span></div></div><div class="panel"><h2>${t("checkout")}</h2><p class="muted">${t("guest")} · ${t("demo")}</p><form class="form" data-form="checkout">${field("full_name", user?.full_name)}${field("phone", user?.phone, "tel")}${choice("fulfillment", ["delivery", "pickup"])}${field("address", user?.address)}${choice("payment", ["cash", "terminal"])}${field("comment", "", "text", false)}<button class="primary" type="submit" ${rows.some((x) => x.n > x.p.available) ? "disabled" : ""}>${t("buy")}</button></form></div></div>`}`;
+}
+function loginPage() {
+  return `<div class="panel login-panel"><h1>${t("login")}</h1><p class="muted">${t("loginHint")}</p><form class="form" data-form="login"><label>${t("username")}<input name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label>${t("password")}<input name="password" id="login-password" type="password" autocomplete="current-password" required></label><label class="show-password"><input id="show-login-password" type="checkbox">${t("showPassword")}</label><p class="login-error" role="alert" hidden></p>${formButton("login")}</form><div class="auth-links">${button("register", "nav", "register", "link-btn")}${button("recovery", "nav", "recovery", "link-btn")}</div></div>`;
+}
+function registerPage() {
+  return `<div class="panel login-panel register-panel"><h1>${t("register")}</h1><p class="muted">${t("registrationRules")}</p><label>${t("strength")}<meter id="strength" min="0" max="4" value="0"></meter></label><form class="form" data-form="register"><label>${t("username")}<input name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="80" required></label>${field("password", "", "password")}${field("password_confirm", "", "password")}<label class="show-password"><input id="show-register-password" type="checkbox">${t("showPassword")}</label>${field("full_name")}${field("phone", "", "tel")}${field("address", "", "text", false)}<p class="login-error" role="alert" hidden></p>${formButton("register")}</form><div class="auth-links">${button("login", "nav", "login", "link-btn")}</div></div>`;
+}
+function trackPage() {
+  return `<h1>${t("track")}</h1><div class="panel"><form class="form" data-form="track">${field("orderCode")}${field("phone", "", "tel")}${formButton("track")}</form></div><div id="track-result"></div>`;
+}
+function orderCard(o, personal = false) {
+  return `<div class="panel"><div class="section-head"><b>${esc(o.code)}</b><span class="pill">${t(o.status)}</span></div><div class="muted">${date(o.created_at)}</div>${!personal && o.full_name ? `<p>${esc(o.full_name)} · ${esc(o.phone)}<br>${esc(o.address)}</p>` : ""}${o.items.map((i) => `<div class="line"><span>${esc(i.product_name)} × ${i.quantity}</span><b>${money(i.unit_price * i.quantity)}</b></div>`).join("")}<div class="section-head"><b>${t("total")}</b><b>${money(o.total)}</b></div>${orderExtras(o, personal)}${role() === "warehouse" ? orderActions(o) : ""}</div>`;
+}
+function orderActions(o) {
+  const next = {
+    NEW: "PREPARING",
+    PREPARING: "READY",
+    READY: o.fulfillment === "pickup" ? "COMPLETED" : "SHIPPED",
+    SHIPPED: "COMPLETED",
+  }[o.status];
+  return `<div class="rowbuttons">${next ? button(next, "orderStatus", `${o.id}:${next}`, "primary") : ""}${["NEW", "PREPARING", "READY"].includes(o.status) ? button("cancelOrder", "orderStatus", `${o.id}:CANCELLED`, "danger") : ""}${o.status === "COMPLETED" && o.return_status === "APPROVED" ? button("returnOrder", "returnOrder", o.id) : ""}</div>`;
+}
+function profilePage(my = []) {
+  return `<h1>${t("profile")}</h1><div class="account-layout"><div class="panel"><div class="section-head"><h2>${esc(user.username)}</h2>${button("logout", "logout")}</div><p class="muted">${t("last_login")}: ${date(user.last_login)} · ${t("created_at")}: ${date(user.created_at)}</p><form class="form" data-form="profile">${field("full_name", user.full_name)}${field("phone", user.phone, "tel")}${field("address", user.address, "text", false)}${field("old", "", "password")}${formButton()}</form></div><div class="account-side"><div class="panel"><h2>${t("changePass")}</h2><form class="form" data-form="password">${field("old", "", "password")}${field("password", "", "password")}${field("password_confirm", "", "password")}${formButton()}</form><p>${button("sessions", "sessions", "", "danger")}</p></div><div class="panel"><h2>${t("changeUsername")}</h2><form class="form" data-form="username">${field("username", user.username)}${field("old", "", "password")}${formButton()}</form></div></div></div>${!role() ? `<h2>${t("history")}</h2>${my.map((o) => orderCard(o, true)).join("") || `<div class="empty">${t("empty")}</div>`}` : ""}`;
+}
+const menus = {
+  manager: [
+    "dashboard",
+    "products",
+    "stock",
+    "orders",
+    "users",
+    "staff",
+    "security",
+    "backup",
+    "settings",
+  ],
+  warehouse: [
+    "dashboard",
+    "stock",
+    "orders",
+    "damaged",
+    "inventory",
+    "ownAudit",
+    "settings",
+  ],
 };
-const genreLabel=g=>(genreNames[String(g||'')]||{})[state.lang]||g||'';
+function staffShell(body) {
+  app.innerHTML = `<header class="staff-top"><div class="staff-top-inner"><div class="portal-title">QOR MOBILE <span>${esc(t(role()))}</span></div><div class="staff-person">${esc(user.full_name)}</div><div class="head-actions">${iconNav("notifications")}${tools()}${button("refresh", "refresh", "", "small")}${button("logout", "logout", "", "small")}</div></div></header><div class="staff-layout ${role()}"><aside class="side"><div class="portal-side-brand"><b>QOR MOBILE</b><small>${esc(t(role()))}</small></div>${menus[role()].map(nav).join("")}<div class="spacer"></div>${button("logout", "logout")}</aside><main class="staff-main page-enter">${body}</main></div>`;
+}
+function dashboardWelcome() { return `<div class="portal-welcome"><span class="eyebrow">QOR MOBILE · ${esc(t(role()))}</span><h2>${esc(t("welcome"))}, ${esc(user.full_name)}</h2><p>${esc(t("dashboardIntro"))}</p></div>`; }
+function stats(items) {
+  return `<div class="stats">${items.map(([key, val]) => `<div class="stat"><span class="muted">${t(key)}</span><strong>${esc(val)}</strong></div>`).join("")}</div>`;
+}
+async function warehouseOverview() {
+  const { metrics: m, low } = await api("/warehouse/overview");
+  return `<h1>${t("dashboard")}</h1>${dashboardWelcome()}${stats([
+    ["products", m.products],
+    ["available", m.available],
+    ["reserved", m.reserved],
+    ["damaged", m.damaged],
+    ["newOrders", m.incoming],
+  ])}<div class="quick">${nav("orders")}${nav("inventory")}${nav("movements")}</div>${panel("low", low.map((p) => `<div class="line"><b>${esc(p.name)}</b><span>${esc(p.sku)} · ${p.available}</span></div>`).join("") || empty())}`;
+}
+function table(headers, rows) {
+  return `<div class="table-wrap"><table><thead><tr>${headers.map((k) => `<th>${esc(t(k))}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((v) => `<td>${v}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+}
+function staffSearch(rows) {
+  return `<input id="staffsearch" placeholder="${t("search")}"><div id="stafftable">${rows}</div>`;
+}
+function managerProductTable(ps) {
+  return table(
+    ["name", "brand", "price", "available", "status", "action"],
+    ps.map((p) => [
+      `${esc(p.name)}<div class="muted">${esc(p.sku)}</div>`,
+      esc(p.brand),
+      money(p.price),
+      p.available,
+      t(p.active ? "active" : "archived"),
+      `<div class="rowbuttons">${button("edit", "editProduct", p.id, "small") + button("photos", "photos", p.id, "small")}${button(p.active ? "archive" : "restoreProduct", "archiveProduct", p.id, "small")}</div>`,
+    ]),
+  );
+}
+function stockTable(ps) {
+  return table(
+    ["name", "price", "physical", "reserved", "available", "damaged", "action"],
+    ps.map((p) => [
+      `${esc(p.name)}<div class="muted">${esc(p.sku)} · ${p.active ? "" : t("archived")}</div>`,
+      `${money(p.price)} ${role() === "warehouse" ? `<span title="${t("locked")}">🔒</span>` : ""}`,
+      p.stock,
+      p.reserved,
+      `<span class="${p.available <= (p.low_threshold ?? 5) ? "warn" : ""}">${p.available}</span>`,
+      p.damaged,
+      role() === "warehouse"
+        ? button("operation", "stockOp", p.id, "small")
+        : "—",
+    ]),
+  );
+}
+function usersPage(users) {
+  return `<h1>${t("users")}</h1><div class="panel"><select id="account-filter">${["all", "active", "blocked", "deleted"].map((k) => option(k, t(k), userStatus === k)).join("")}</select><input id="customer-search" placeholder="${t("searchLogin")}"><div id="customer-list">${usersTable(users)}</div></div>`;
+}
+let managerUsers = [];
+function usersTable(users) {
+  users = users.filter(
+    (u) =>
+      !userStatus ||
+      userStatus === "all" ||
+      userStatus ===
+        (u.deleted_at ? "deleted" : u.active ? "active" : "blocked"),
+  );
+  return table(
+    [
+      "username",
+      "full_name",
+      "created_at",
+      "status",
+      "accountReason",
+      "action",
+    ],
+    users.map((u) => [
+      esc(u.username),
+      esc(u.full_name),
+      date(u.created_at),
+      t(u.deleted_at ? "deleted" : u.active ? "active" : "blocked"),
+      esc(u.account_reason || "—"),
+      `<div class="rowbuttons">${button("customerOrders", "customerOrders", u.id, "small")}${u.deleted_at ? "" : button(u.active ? "block" : "unblock", "customerState", u.id + ":" + (u.active ? "block" : "unblock"), "small") + button("resetPass", "customerPassword", u.id, "small") + button("sessions", "revokeUser", u.id, "small") + button("deleteAccount", "customerState", u.id + ":delete", "danger small")}</div>`,
+    ]),
+  );
+}
+function staffPage(s) {
+  return `<h1>${t("staff")}</h1><div class="panel">${button("newStaff", "newStaff", "", "primary")}${table(
+    ["username", "full_name", "last_login", "status", "action"],
+    s.map((u) => [
+      esc(u.username),
+      esc(u.full_name) + " · " + t(u.role.toLowerCase()),
+      date(u.last_login),
+      t(u.active ? "active" : "blocked"),
+      `<div class="rowbuttons">${button(u.active ? "block" : "unblock", "staffState", `${u.id}:${!u.active}`, "small")}${button("resetPass", "resetStaff", u.id, "small")}</div>`,
+    ]),
+  )}</div>`;
+}
+function auditTable(log) {
+  return table(
+    [
+      "created_at",
+      "action",
+      "name",
+      "actor",
+      "db_user",
+      "old_value",
+      "new_value",
+      "reason",
+    ],
+    log.map((a) => [
+      date(a.created_at),
+      esc(t(a.action)),
+      esc(a.name || "—"),
+      esc(t(a.actor)),
+      esc(t(a.db_user)),
+      esc(a.old_value || "—"),
+      esc(a.new_value || "—"),
+      esc(eventDetail(a.reason || "—")),
+    ]),
+  );
+}
+function backupPage(b) {
+  return `<h1>${t("backup")}</h1><div class="panel"><p>${t("manualRestore")}</p>${button("createBackup", "backupCreate", "", "primary")}${table(
+    ["name", "size", "action"],
+    b.map((x) => [
+      esc(x.name),
+      Math.round(x.bytes / 1024) + " KB",
+      `<div class="rowbuttons"><a href="/api/manager/backups/${encodeURIComponent(x.name)}/download">${t("download")}</a></div>`,
+    ]),
+  )}<div id="backup-result"></div></div>`;
+}
+async function render() {
+  applyTheme();
+  if (await renderWorkspacePage()) return;
+  if (role()) {
+    if (!menus[role()].includes(page)) page = "dashboard";
+    if (page === "products") staffProducts = await api("/manager/products");
+    let b = "";
+    switch (page) {
+      case "dashboard":
+        b =
+          role() === "manager"
+            ? await managerOverview()
+            : await warehouseOverview();
+        break;
+      case "products":
+        b = `<div class="section-head"><h1>${t("products")}</h1>${button("addProduct", "newProduct", "", "primary")}${button("report", "report")}</div><div class="panel">${staffSearch(managerProductTable(staffProducts))}</div>`;
+        break;
+      case "stock":
+      case "damaged":
+      case "inventory":
+        b = `<h1>${t(page)}</h1><div class="panel">${role() === "warehouse" ? button("exportXlsx", "stockExport") : ""}${staffSearch(stockTable(page === "damaged" ? staffProducts.filter((p) => p.damaged > 0) : staffProducts))}</div>`;
+        break;
+      case "orders":
+        b = `<h1>${t("orders")}</h1>${orderFilters()}${
+          orders
+            .filter(
+              (o) =>
+                (!orderStatus || o.status === orderStatus) &&
+                o.code.toLowerCase().includes(orderQuery),
+            )
+            .map((o) => orderCard(o))
+            .join("") || `<div class="empty">${t("empty")}</div>`
+        }`;
+        break;
+      case "users":
+        managerUsers = await api("/manager/users");
+        b = usersPage(managerUsers);
+        break;
+      case "staff":
+        b = staffPage(await api("/manager/staff"));
+        break;
+      case "security":
+        b = await securityView();
+        break;
+      case "ownAudit":
+        b = `<h1>${t("ownAudit")}</h1><div class="panel">${auditTable(await api("/warehouse/audit"))}</div>`;
+        break;
+      case "backup":
+        b = backupPage(await api("/manager/backups"));
+        break;
+      case "settings":
+        b = profilePage() + (await devicesView());
+        break;
+    }
+    staffShell(b);
+    return;
+  }
+  if (["home", "catalog", "detail", "favorites", "cart"].includes(page))
+    await fetchSelection();
+  let b = "";
+  switch (page) {
+    case "home":
+      b = home();
+      break;
+    case "catalog":
+      b = catalog();
+      break;
+    case "detail":
+      b = productDetail() + (await galleryAndRecent());
+      break;
+    case "favorites":
+      b = `<h1>${t("favorites")}</h1>${grid(products.filter((p) => favorites.includes(p.id)))}`;
+      break;
+    case "cart":
+      b = cartPage();
+      if (user && countCart()) {
+        const ad = await api("/profile/addresses");
+        if (ad.length)
+          b = b.replace(
+            '<input name="address"',
+            `<select id="saved-address">${option("", t("addresses"), true)}${ad.map((x) => option(x.address, x.label, false)).join("")}</select><input name="address"`,
+          );
+      }
+      break;
+    case "track":
+      b = trackPage();
+      break;
+    case "login":
+      b = loginPage();
+      break;
+    case "register":
+      b = registerPage();
+      break;
+    case "profile":
+      if (user) {
+        const history = await api(
+          "/profile/order-page?page=" + customerOrderPage,
+        );
+        customerOrderPage = history.page;
+        b =
+          accountLinks() +
+          profilePage(history.rows) +
+          pager(history.page, history.total, "customerOrderPage") +
+          (await addressesView()) +
+          (await devicesView());
+      } else b = loginPage();
+      break;
+    default:
+      page = "home";
+      b = home();
+  }
+  shopShell(b);
+}
+function showModal(title, body) {
+  modal.innerHTML = `<div class="modal-head"><h2>${esc(title)}</h2>${button("close", "closeModal", "", "small")}</div>${body}`;
+  modal.showModal();
+}
+function productForm(p) {
+  const isNew = !p;
+  return `<form class="form" data-form="product" data-id="${p?.id || ""}"><div class="form-grid">${["name", "brand", "price", "storage", "color", "display", "chip", "camera", "os"].map((k) => field(k, p?.[k], k === "price" ? "number" : "text")).join("")}</div>${field("ram", p?.ram, "text", false)}${field("warranty", p?.warranty, "text", false)}${field("box_contents", p?.box_contents, "text", false)}${field("description", p?.description, "text", false)}${field("low_threshold", p?.low_threshold ?? 5, "number")}${field("image", p?.image, "text", false)}${field("source_url", p?.source_url, "url", false)}${!isNew ? field("reason", "", "text", false) : ""}${formButton()}</form>`;
+}
+function stockForm(p) {
+  return `<p>${esc(p.name)} · ${t("physical")}: ${p.stock}, ${t("reserved")}: ${p.reserved}</p><p class="muted">🔒 ${t("locked")} · ${money(p.price)}</p><form class="form" data-form="stock" data-id="${p.id}"><label>${t("operation")}<select name="op">${["receive", "remove", "damage", "repair", "count"].map((x) => option(x, t(x === "remove" ? "issue" : x), page === "inventory" ? x === "count" : page === "damaged" ? x === "repair" : x === "receive")).join("")}</select></label>${field("quantity", "", "number")}${field("reason")}${formButton()}</form>`;
+}
+function add(id, n = 1) {
+  const p = products.find((x) => x.id === id);
+  n = Number(n);
+  if (
+    !p ||
+    !Number.isInteger(n) ||
+    n < 1 ||
+    Number(cart[id] || 0) + n > p.available
+  ) {
+    toast(t("stockError"), true);
+    return false;
+  }
+  cart[id] = Number(cart[id] || 0) + n;
+  persist();
+  toast(t("added"));
+  return true;
+}
+async function action(act, id) {
+  if (await workspaceAction(act, id)) return;
+  switch (act) {
+    case "nav":
+      page = id;
+      saveLocation();
+      break;
+    case "refresh":
+      await session();
+      break;
+    case "detail":
+      detailId = Number(id);
+      recent = [detailId, ...recent.filter((x) => x !== detailId)].slice(0, 20);
+      persist();
+      page = "detail";
+      saveLocation();
+      break;
+    case "favorite": {
+      let n = Number(id);
+      favorites = favorites.includes(n)
+        ? favorites.filter((x) => x !== n)
+        : [...favorites, n];
+      persist();
+      break;
+    }
+    case "add":
+    case "plus":
+      add(Number(id));
+      break;
+    case "addDetail":
+    case "buyDetail":
+      if (add(Number(id), $("#detailqty")?.value || 1) && act === "buyDetail")
+        page = "cart";
+      break;
+    case "minus":
+      cart[id] = Math.max(0, Number(cart[id] || 0) - 1);
+      if (!cart[id]) delete cart[id];
+      persist();
+      break;
+    case "remove":
+      delete cart[id];
+      persist();
+      break;
+    case "closeModal":
+      modal.close();
+      return;
+    case "logout":
+      history.replaceState(null, "", "/");
+      await stateSaving;
+      await fetch("/logout", {
+        method: "POST",
+        headers: { [csrfHeader]: csrf },
+      });
+      await session();
+      page = "home";
+      break;
+    case "sessions":
+      if (!confirm(t("sessions"))) return;
+      await api("/profile/sessions", "POST");
+      location.reload();
+      return;
+    case "newProduct":
+      showModal(t("addProduct"), productForm(null));
+      return;
+    case "editProduct":
+      showModal(
+        t("edit"),
+        productForm(staffProducts.find((p) => p.id === Number(id))),
+      );
+      return;
+    case "archiveProduct": {
+      const p = staffProducts.find((x) => x.id === Number(id));
+      if (!confirm(t(p.active ? "archive" : "restoreProduct") + "?")) return;
+      await api("/manager/products/" + id + "/archive", "POST", {
+        active: !p.active,
+      });
+      break;
+    }
+    case "stockOp":
+      showModal(
+        t("operation"),
+        stockForm(staffProducts.find((x) => x.id === Number(id))),
+      );
+      return;
+    case "customerOrders": {
+      const items = await api("/manager/users/" + id + "/orders");
+      showModal(
+        t("customerOrders"),
+        items.map((o) => orderCard(o, true)).join("") || `<p>${t("empty")}</p>`,
+      );
+      return;
+    }
+    case "customerState": {
+      const [uid, op] = id.split(":");
+      showModal(
+        t(op === "delete" ? "deleteAccount" : op),
+        `<form class="form" data-form="customerState" data-id="${esc(uid)}"><input type="hidden" name="operation" value="${esc(op)}">${op === "delete" ? `<p>${t("deleteNote")}</p>` : ""}${field("reason")}${formButton()}</form>`,
+      );
+      return;
+    }
+    case "customerPassword":
+      showModal(
+        t("resetPass"),
+        `<form class="form" data-form="customerPassword" data-id="${esc(id)}">${field("password", "", "password")}${field("password_confirm", "", "password")}${formButton()}</form>`,
+      );
+      return;
+    case "newStaff":
+      showModal(
+        t("newStaff"),
+        `<p>${t("staffRule")}</p><form class="form" data-form="staff">${field("username")}${field("full_name")}${choice("role", ["WAREHOUSE", "MANAGER"])}${field("password", "", "password")}${formButton()}</form>`,
+      );
+      return;
+    case "blockStaff": {
+      const [uid, active] = id.split(":");
+      if (!confirm(t(active === "true" ? "unblock" : "block") + "?")) return;
+      await api("/manager/staff/" + uid + "/active", "POST", {
+        active: active === "true",
+      });
+      break;
+    }
+    case "resetStaff":
+      showModal(
+        t("resetPass"),
+        `<form class="form" data-form="resetStaff" data-id="${id}">${field("password", "", "password")}${formButton()}</form>`,
+      );
+      return;
+    case "orderStatus": {
+      const [oid, status] = id.split(":");
+      if (status === "CANCELLED" && !confirm(t("cancelOrder") + "?")) return;
+      await api("/warehouse/orders/" + oid + "/status", "POST", { status });
+      break;
+    }
+    case "returnOrder":
+      showModal(
+        t("returnOrder"),
+        `<p>${t("returnBad")}</p><div class="rowbuttons">${button("returnGood", "returnConfirm", id + ":false")}${button("returnDamaged", "returnConfirm", id + ":true", "danger")}</div>`,
+      );
+      return;
+    case "returnConfirm": {
+      const [oid, damaged] = id.split(":");
+      await api("/warehouse/orders/" + oid + "/status", "POST", {
+        status: "RETURNED",
+        damaged: damaged === "true",
+      });
+      modal.close();
+      break;
+    }
+    case "report":
+      page = "reports";
+      break;
+    case "backupCreate":
+      toast(t("working"));
+      await api("/manager/backups", "POST");
+      toast(t("success"));
+      break;
+    default:
+      return;
+  }
+  await render();
+}
+document.addEventListener("click", async (e) => {
+  const el = e.target.closest("[data-act]");
+  if (!el || el.disabled) return;
+  const isButton = el.tagName === "BUTTON";
+  if (isButton) el.disabled = true;
+  try {
+    await action(el.dataset.act, el.dataset.id);
+  } catch (err) {
+    toast(err.message, true);
+  } finally {
+    if (isButton && el.isConnected) el.disabled = false;
+  }
+});
+document.addEventListener("submit", async (e) => {
+  const f = e.target.closest("form[data-form]");
+  if (!f) return;
+  e.preventDefault();
+  const b = Object.fromEntries(new FormData(f)),
+    type = f.dataset.form,
+    id = f.dataset.id,
+    submit = f.querySelector("button[type=submit]");
+  if (submit) submit.disabled = true;
+  try {
+    if (await workspaceForm(type, b, f)) return;
+    switch (type) {
+      case "login": {
+        const r = await fetch("/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            [csrfHeader]: csrf,
+          },
+          body: new URLSearchParams(b),
+        });
+        if (!r.ok)
+          throw new Error(
+            t(
+              r.status === 429
+                ? "loginLimited"
+                : r.status === 401
+                  ? "loginError"
+                  : "loginServiceError",
+            ),
+          );
+        await session();
+        if (!user) throw new Error(t("loginServiceError"));
+        history.replaceState(null, "", role() ? "/" + role() : "/");
+        page = role() ? "dashboard" : "home";
+        break;
+      }
+      case "register":
+        if (b.password !== b.password_confirm)
+          throw new Error(t("passwordMismatch"));
+        if (new TextEncoder().encode(b.password).length > 72)
+          throw new Error(t("passwordInvalid"));
+        await api("/register", "POST", b);
+        page = "login";
+        break;
+      case "checkout": {
+        await stateSaving;
+        b.request_id = checkoutKey(b);
+        b.items = Object.entries(cart)
+          .filter(
+            ([id, n]) => n > 0 && products.some((p) => p.id === Number(id)),
+          )
+          .map(([id, quantity]) => ({
+            id: Number(id),
+            quantity: Number(quantity),
+          }));
+        const r = await api("/orders", "POST", b);
+        sessionStorage.removeItem("qor-checkout");
+        cart = {};
+        persist();
+        page = "track";
+        await render();
+        $("#track-result").innerHTML =
+          `<div class="panel"><h2>${t("orderOK")}</h2><p>${t("orderCode")}: <b>${esc(r.code)}</b></p><p>${t("total")}: ${money(r.total)}</p></div>`;
+        $("#track-result").scrollIntoView({ block: "nearest" });
+        return;
+      }
+      case "track": {
+        const r = await api("/track", "POST", {
+          code: b.orderCode,
+          phone: b.phone,
+        });
+        $("#track-result").innerHTML = orderCard(r, true);
+        return;
+      }
+      case "profile":
+        await api("/profile/details", "PUT", b);
+        await session();
+        break;
+      case "username":
+        await api("/profile/username", "POST", b);
+        location.reload();
+        return;
+      case "customerState":
+      case "customerPassword":
+        if (!confirm(t("confirmAccount"))) return;
+        b.confirm = true;
+        await api(
+          "/manager/users/" +
+            id +
+            (type === "customerState" ? "/state" : "/password"),
+          "POST",
+          b,
+        );
+        modal.close();
+        break;
+      case "password":
+        await api("/profile/password", "POST", b);
+        location.reload();
+        return;
+      case "product": {
+        if (id) {
+          const p = staffProducts.find((x) => x.id === Number(id));
+          if (Math.abs(Number(b.price) - p.price) * 100 > p.price * 30) {
+            if (!confirm(t("confirmPrice"))) return;
+            b.confirm = true;
+          }
+        }
+        await api(
+          "/manager/products" + (id ? "/" + id : ""),
+          id ? "PUT" : "POST",
+          b,
+        );
+        modal.close();
+        break;
+      }
+      case "stock":
+        b.request_id = f.dataset.key || (f.dataset.key = crypto.randomUUID());
+        await api("/warehouse/products/" + id + "/stock", "POST", b);
+        modal.close();
+        break;
+      case "staff":
+        await api("/manager/staff", "POST", b);
+        modal.close();
+        break;
+      case "resetStaff":
+        await api("/manager/staff/" + id + "/password", "POST", b);
+        modal.close();
+        break;
+      default:
+        return;
+    }
+    toast(t("success"));
+    await render();
+  } catch (err) {
+    if (type === "login" || type === "register") {
+      const error = f.querySelector(".login-error");
+      if (error) {
+        error.textContent = err.message;
+        error.hidden = false;
+      }
+    }
+    toast(err.message, true);
+  } finally {
+    if (submit && submit.isConnected) submit.disabled = false;
+  }
+});
+document.addEventListener("change", async (e) => {
+  const x = e.target;
+  try {
+    if (x.id === "lang") {
+      lang = x.value;
+      if (user)
+        await api("/profile/preferences", "PUT", { language: lang, theme: theme === "soft" ? "light" : theme });
+      localStorage.setItem("qor-lang", lang);
+      await render();
+    } else if (x.id === "theme") {
+      theme = x.value;
+      if (user)
+        await api("/profile/preferences", "PUT", { language: lang, theme: theme === "soft" ? "light" : theme });
+      localStorage.setItem("qor-theme", theme);
+      applyTheme();
+    } else {
+      const keys = {
+        brandfilter: "brand",
+        storagefilter: "storage",
+        sort: "sort",
+        availablefilter: "available",
+        maxprice: "max",
+      };
+      if (keys[x.id]) {
+        filters[keys[x.id]] = x.type === "checkbox" ? x.checked : x.value;
+        $("#catalog-grid").innerHTML = catalogGrid();
+      }
+    }
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+document.addEventListener("input", (e) => {
+  if (e.target.id === "customer-search") {
+    $("#customer-list").innerHTML = usersTable(
+      managerUsers.filter((u) =>
+        (u.username + " " + u.full_name)
+          .toLowerCase()
+          .includes(e.target.value.toLowerCase()),
+      ),
+    );
+  } else if (e.target.id === "search") {
+    filters.q = e.target.value;
+    $("#catalog-grid").innerHTML = catalogGrid();
+  } else if (e.target.id === "staffsearch") {
+    const q = e.target.value.toLowerCase();
+    let ps = staffProducts.filter((p) =>
+      (p.name + " " + p.sku + " " + p.brand).toLowerCase().includes(q),
+    );
+    if (page === "damaged") ps = ps.filter((p) => p.damaged > 0);
+    $("#stafftable").innerHTML =
+      page === "products" ? managerProductTable(ps) : stockTable(ps);
+  }
+});
+async function startApp() {
+  applyTheme();
+  app.innerHTML = `<main class="wrap loading"><h1>QOR Mobile</h1><p>${t("working")}</p></main>`;
+  try {
+    await session();
+    page = role()
+      ? "dashboard"
+      : !user && new URLSearchParams(location.search).get("login") === "1"
+        ? "login"
+        : "home";
+    restoreLocation();
+    await render();
+  } catch (e) {
+    app.innerHTML = `<main class="wrap"><h1>QOR Mobile</h1><p>${esc(e.message)}</p><button data-act="refresh">${t("refresh")}</button></main>`;
+  }
+}
 
-const statusLabel=s=>({kk:{RESERVED:'Броньдалған',READY:'Дайын',ISSUED:'Берілген',RETURNED:'Қайтарылған',CANCELLED:'Болдырылмаған',EXPIRED:'Мерзімі өткен',WAITING:'Кезекте',OFFERED:'Кезек берілді'},ru:{RESERVED:'Забронировано',READY:'Готово',ISSUED:'Выдано',RETURNED:'Возвращено',CANCELLED:'Отменено',EXPIRED:'Истекло',WAITING:'В очереди',OFFERED:'Предложено'},en:{RESERVED:'Reserved',READY:'Ready',ISSUED:'Issued',RETURNED:'Returned',CANCELLED:'Cancelled',EXPIRED:'Expired',WAITING:'Waiting',OFFERED:'Offered'}}[state.lang]||{})[s]||s;
-const isLogged=()=>state.user&&state.user.role!=='GUEST';
-const isStaff=()=>isLogged()&&['ADMIN','LIBRARIAN'].includes(state.user.role);
-const isAdmin=()=>isLogged()&&state.user.role==='ADMIN';
-const toast=message=>{const x=$('toast');x.textContent=message;x.classList.add('show');clearTimeout(x.timer);x.timer=setTimeout(()=>x.classList.remove('show'),3200)};
-const modal=id=>$(id).showModal();
-const dialogClose=id=>{if($(id)?.open)$(id).close()};
-const empty=k=>`<div class="empty-state"><b>◯</b>${esc(t(k))}</div>`;
-async function csrf(){try{const r=await fetch('/api/auth/csrf',{credentials:'same-origin'});if(r.ok){let x=await r.json();state.csrf=x.token;state.csrfHeader=x.headerName}}catch(e){console.warn('CSRF unavailable',e)}}
-async function api(url,opts={}){
-  const o={credentials:'same-origin',...opts};o.headers={...opts.headers};
-  if(o.body&&!(o.body instanceof FormData)&&typeof o.body!=='string'){o.headers['Content-Type']='application/json';o.body=JSON.stringify(o.body)}
-  if(o.method&&!['GET','HEAD'].includes(o.method.toUpperCase())){
-    if(!state.csrf)await csrf();o.headers[state.csrfHeader]=state.csrf;
+// Refresh the dashboard automatically, without interrupting an open form.
+setInterval(() => {
+  if (role() && page === "dashboard" && !modal.open && !document.hidden)
+    render().catch(() => {});
+}, 15000);
+
+document.addEventListener("change", (e) => {
+  if (e.target.id === "show-login-password") {
+    const p = $("#login-password");
+    if (p) p.type = e.target.checked ? "text" : "password";
   }
-  const res=await fetch(url,o);const ct=res.headers.get('content-type')||'';
-  const data=ct.includes('json')?await res.json().catch(()=>({})):ct.includes('text')?await res.text():res;
-  if(!res.ok){if(res.status===403||res.status===401){if(!isLogged())toast(t('loginNeeded'))}throw new Error((typeof data==='object'&&data.error)||`${res.status} ${res.statusText}`)}
-  return data;
-}
-async function loadUser(){try{state.user=await api('/api/auth/me')}catch(e){state.user={role:'GUEST'}}}
-async function refreshAll(){
-  try{state.books=await api('/api/books');if(isLogged()){let res=await Promise.allSettled([api('/api/favorites'),api('/api/reservations'),api('/api/waitlist'),api('/api/progress'),api('/api/notifications')]);
-    [state.favorites,state.reservations,state.waitlist,state.progress,state.notices]=res.map(x=>x.status==='fulfilled'?x.value:[])
-  }else{state.favorites=[];state.reservations=[];state.waitlist=[];state.progress=[];state.notices=[]}
-  }catch(e){toast(e.message)}
-  updateHeader();renderCurrent();
-}
-function initTheme(){
-  const desired=['light','dark','soft'].includes(state.theme)?state.theme:'light';
-  document.documentElement.dataset.theme=desired;
-  $('theme').value=desired;
-  const names={light:'themeLight',dark:'themeDark',soft:'themeSoft'};
-  $('theme').title=t(names[desired]);
-  $('theme').setAttribute('aria-label',t(names[desired]));
-  const color={light:'#eee9e0',dark:'#1b1a25',soft:'#dcd5c9'}[desired];
-  const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=color;
-}
-function setTheme(value){
-  if(!['light','dark','soft'].includes(value))return;
-  state.theme=value;localStorage.setItem('paraq-theme',value);
-  initTheme();toast(t(({light:'themeLight',dark:'themeDark',soft:'themeSoft'})[value]));
-}
-function setLanguage(value){state.lang=value;localStorage.setItem('paraq-lang',value);document.documentElement.lang=value;$('lang').value=value;applyTranslations();renderCurrent();updateHeader();initTheme()}
-function applyTranslations(){document.querySelectorAll('[data-i18n]').forEach(e=>e.textContent=t(e.dataset.i18n));document.querySelectorAll('[data-placeholder]').forEach(e=>e.placeholder=t(e.dataset.placeholder));document.title='ParaQ — '+t('catalog');$('bell').title=t('notifications');$('bell').setAttribute('aria-label',t('notifications'))}
-function updateHeader(){
-  $('profile-short').hidden=!isLogged();$('login-short').hidden=!!isLogged();$('unread').hidden=!state.notices.some(n=>!n.seen);
-  document.querySelectorAll('.desktop-nav button,.mobile-nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===state.page));
-  $('bell').hidden=!isLogged();
-  // Admin and librarian navigation are added as separate destinations, not mixed with reader tabs.
-  for(const id of ['staff-link','admin-link'])$(id)?.remove();
-  if(isStaff()){const b=document.createElement('button');b.id='staff-link';b.dataset.nav='staff';b.textContent=t('staffNav');document.querySelector('.desktop-nav').append(b)}
-  if(isAdmin()){const b=document.createElement('button');b.id='admin-link';b.dataset.nav='admin';b.textContent=t('adminNav');document.querySelector('.desktop-nav').append(b)}
-  if(isStaff()&&window.matchMedia('(max-width:920px)').matches){
-    // Staff/admin tabs are also available inside the profile page on phones.
+});
+
+document.addEventListener("change", (e) => {
+  if (e.target.id === "show-register-password") {
+    for (const p of e.target
+      .closest("form")
+      .querySelectorAll(
+        'input[name="password"],input[name="password_confirm"]',
+      ))
+      p.type = e.target.checked ? "text" : "password";
   }
-}
-function go(page){
-  if(['favorites','mybooks','account','passport','staff','admin'].includes(page)&&!isLogged()){openAuth();return}
-  if(page==='admin'&&!isAdmin()){toast(t('noAccess'));return}
-  if(page==='staff'&&!isStaff()){toast(t('noAccess'));return}
-  state.page=page;document.querySelectorAll('.page').forEach(x=>x.classList.toggle('is-active',x.id==='page-'+page));
-  document.querySelectorAll('.desktop-nav button,.mobile-nav button').forEach(b=>b.classList.toggle('active',b.dataset.nav===page));
-  renderCurrent();window.scrollTo({top:0,behavior:'instant'});location.hash=page;
-}
-function coverColor(b){const palette=['#7d8d78','#a98876','#718c91','#8d806c','#738267','#a58176','#8b8983'];return palette[Number(b.id)%palette.length]}
-function cover(b){
-  const txt=esc(title(b)),auth=esc(b.author),url=String(b.cover_url||'');
-  const fallback=`<small>PARAQ • LIBRARY</small><b style="display:block;margin:16px 0">${txt}</b><small>${auth}</small>`;
-  if(url.startsWith('https://')){
-    return `<div class="book-cover" style="--cover:${coverColor(b)}"><img loading="lazy" alt="${txt}" src="${esc(url)}" style="z-index:2;object-fit:contain;background:var(--cover)" onerror="this.nextElementSibling.hidden=false;this.remove()"><div hidden>${fallback}</div></div>`;
-  }
-  return `<div class="book-cover" style="--cover:${coverColor(b)}">${fallback}</div>`;
-}
-function isRomeo(b){return String(b?.title||'').toLowerCase()==='romeo and juliet'}
-function card(b){const fav=state.favorites.some(f=>Number(f.id)===Number(b.id));return `<article class="book-card">
-  <button type="button" data-action="favorite" data-id="${b.id}" class="heart ${fav?'active':''}" title="${esc(t('favorites'))}" aria-label="${esc(t('favorites'))}">${fav?'♥':'♡'}</button>
-  <button type="button" class="cover-open" data-action="detail" data-id="${b.id}">${cover(b)}</button>
-  <h3 title="${esc(title(b))}">${esc(title(b))}</h3><p class="muted">${esc(b.author)}</p>
-  ${isRomeo(b)?`<button type="button" class="story-chip" data-action="story" data-id="${b.id}">✦ StoryMode</button>`:''}
-  <div class="card-bottom"><span class="book-type">${b.online&&Number(b.copies)>0?esc(t('hybrid')):b.online?esc(t('electronic')):esc(t('physical'))}</span><button class="link-btn" data-action="detail" data-id="${b.id}">${esc(t('more'))} →</button></div>
-  </article>`}
-function renderBooks(list,target,emptyKey='noBooks'){$(target).innerHTML=list.length?list.map(card).join(''):empty(emptyKey)}
-function filteredBooks(){const q=$('search').value.trim().toLowerCase(),format=$('filter-kind').value,genre=$('filter-genre').value,language=$('filter-language').value;
- return state.books.filter(b=>(!q||[b.title,b.title_kk,b.title_ru,b.title_en,b.author,b.genre,genreLabel(b.genre)].some(s=>String(s||'').toLowerCase().includes(q)))&&
- (format==='all'||(format==='online'?b.online:Number(b.copies)>0))&&(genre==='all'||b.genre===genre)&&(language==='all'||b.language===language));}
-function renderCatalog(){const genres=[...new Set(state.books.map(b=>b.genre).filter(Boolean))].sort((a,b)=>genreLabel(a).localeCompare(genreLabel(b),state.lang));const select=$('filter-genre'),before=select.value;
- select.innerHTML=`<option value="all">${esc(t('all'))}</option>`+genres.map(g=>`<option value="${esc(g)}">${esc(genreLabel(g))}</option>`).join('');select.value=genres.includes(before)?before:'all';
- let list=filteredBooks();$('catalog-count').textContent=`${list.length} · ${t('totalFound')}`;renderBooks(list,'catalog-books');}
-function renderCurrent(){switch(state.page){case 'home':renderBooks(state.books.slice(0,4),'home-books');break;case 'catalog':renderCatalog();break;case 'online':renderBooks(state.books.filter(b=>b.online),'online-books');break;case 'favorites':renderBooks(state.books.filter(b=>state.favorites.some(f=>Number(f.id)===Number(b.id))),'favorite-books','emptyFavorites');break;case 'mybooks':renderMyBooks();break;case 'passport':window.renderPassport?.();break;case 'account':renderAccount();break;case 'staff':renderStaff();break;case 'admin':renderAdmin();break;}}
-async function favorite(id){if(!isLogged()){openAuth();return}const exists=state.favorites.some(b=>Number(b.id)===Number(id));try{
-  await api('/api/favorites/'+id,{method:exists?'DELETE':'PUT'});state.favorites=await api('/api/favorites');renderCurrent();toast(t('saved'))
-}catch(e){toast(e.message)}}
-async function detail(id){state.chosenBook=id;try{const b=await api('/api/books/'+id);const reviews=await api('/api/books/'+id+'/reviews');$('book-dialog-title').textContent=title(b);
-  const available=Number(b.available);$('book-dialog-body').innerHTML=`<div class="detail-grid">${cover(b)}<div><h3>${esc(title(b))}</h3><div class="muted">${esc(b.author)} · ${esc(genreLabel(b.genre))}</div><p>${esc(b.description||'')}</p><div class="detail-info">${esc(t('copies'))}: ${Number(b.copies)} · ${esc(t('available'))}: ${available}</div>
-  <div class="detail-actions">${b.online?`<button class="primary-btn" data-action="read" data-id="${b.id}">${esc(t('read'))}</button>`:''}${Number(b.copies)>0?(available>0?`<button class="secondary-btn" data-action="reserve" data-id="${b.id}">${esc(t('reserveNow'))}</button>`:`<button class="secondary-btn" data-action="waitlist" data-id="${b.id}">${esc(t('waitlist'))}</button>`):''}
-  ${isRomeo(b)?`<button class="story-highlight-btn" data-action="story" data-id="${b.id}">✦ StoryMode · ${state.lang==='en'?'My path':state.lang==='ru'?'Мой путь':'Менің жолым'}</button>`:''}
-  <button class="secondary-btn" data-action="favorite" data-id="${b.id}">♡ ${esc(t('favorites'))}</button></div></div></div>
-  <div style="margin-top:24px"><h3>${esc(t('reviews'))}</h3>${reviews.map(r=>`<div class="notice"><b>${esc(r.full_name)}</b> · ${'★'.repeat(Math.max(0,Math.min(5,Number(r.rating))))}<p>${esc(r.body||'')}</p></div>`).join('')||empty('emptyTable')}
-  ${isLogged()?`<form id="review-form" class="form-stack"><label><span>${esc(t('rating'))}</span><select name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} ★</option>`).join('')}</select></label><textarea name="body" maxlength="1000" placeholder="${esc(t('reviewPlace'))}"></textarea><button class="secondary-btn">${esc(t('rateSave'))}</button></form>`:''}</div>`;modal('book-dialog');
-}catch(e){toast(e.message)}}
-async function joinQueue(id){if(!isLogged()){openAuth();return}try{await api('/api/books/'+id+'/waitlist',{method:'POST'});toast(t('done'));dialogClose('book-dialog');await refreshAll()}catch(e){toast(e.message)}}
-function openReserve(id){if(!isLogged()){openAuth();return}if(!state.user.phone){dialogClose('book-dialog');go('account');toast(t('contactRequired'));return}
-  state.chosenBook=id;const b=state.books.find(x=>Number(x.id)===Number(id));$('reserve-book-title').textContent=b?title(b):'';const input=$('reserve-form').elements.pickupDay;input.min=dateOffset(0);input.max=dateOffset(2);input.value=dateOffset(0);
-  dialogClose('book-dialog');modal('reserve-dialog');}
-async function reserveBook(e){e.preventDefault();try{const day=e.target.elements.pickupDay.value;let r=await api(`/api/books/${state.chosenBook}/reserve`,{method:'POST',body:{pickupDay:day}});dialogClose('reserve-dialog');toast(`${t('done')} · ${t('reservationId')}: ${r.id}`);await refreshAll();go('mybooks')}catch(e){toast(e.message)}}
-function renderMyBooks(){
-  document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('selected',x.dataset.tab===state.tab));
-  if(state.tab==='electronic'){
-    const byId=new Map(state.books.filter(b=>b.online).map(b=>[Number(b.id),b]));
-    const reading=state.progress.map(p=>({p,b:byId.get(Number(p.id))})).filter(x=>x.b);
-    $('mybooks-content').innerHTML=reading.length?`<div class="books-grid">${reading.map(({b})=>card(b)).join('')}</div><div class="panel" style="margin-top:20px">${reading.map(({p,b})=>`<p><b>${esc(title(b))}</b> · ${Number(p.percentage)}% <button class="small-btn" data-action="read" data-id="${Number(b.id)}">${esc(t('read'))}</button></p>`).join('')}</div>`:empty('emptyReading');
-  }else{
-    const r=state.reservations.map(x=>`<tr><td><b>${esc(title(x))}</b><div class="mini muted">${esc(x.author)} · ${esc(t('reservationId'))}: ${Number(x.id)}</div></td><td>${esc(statusLabel(x.status))}</td><td>${esc(localDate(x.pickup_day))}</td><td>${x.due_day?esc(localDate(x.due_day)):'—'}</td><td>${['RESERVED','READY'].includes(x.status)?`<button class="small-btn" data-action="cancel-reservation" data-id="${x.id}">${esc(t('cancel'))}</button>`:''}${x.status==='ISSUED'&&!x.renewed?`<button class="small-btn" data-action="renew" data-id="${x.id}">${esc(t('renew'))}</button>`:''}</td></tr>`);
-    const queue=state.waitlist.map(x=>`<div class="notice">${esc(title(x))} · ${esc(statusLabel(x.status))} ${x.status==='WAITING'?`<button class="small-btn" data-action="leave-waitlist" data-id="${x.id}">${esc(t('cancel'))}</button>`:''}</div>`).join('')||empty('emptyQueue');
-    $('mybooks-content').innerHTML=`<div class="panel table-scroll"><h3>${esc(t('reservations'))}</h3>${r.length?`<table class="data-table"><thead><tr><th>${esc(t('name'))}</th><th>${esc(t('status'))}</th><th>${esc(t('pickupDay'))}</th><th>${esc(t('date'))}</th><th></th></tr></thead><tbody>${r.join('')}</tbody></table>`:empty('emptyReservations')}</div><div class="panel" style="margin-top:18px"><h3>${esc(t('waitlistTitle'))}</h3>${queue}</div>`;
-  }
-}
-function renderAccount(){if(!isLogged())return;const f=$('profile-form');for(const k of ['fullName','email','phone','address'])f.elements[k].value=state.user[k.replace(/[A-Z]/g,ch=>'_'+ch.toLowerCase())]||'';
-  $('account-stats').innerHTML=`<div><strong>${state.progress.length}</strong><span>${esc(t('electronic'))}</span></div><div><strong>${state.reservations.length}</strong><span>${esc(t('reservations'))}</span></div>`;
-  let quick=$('account-quick-links');if(quick)quick.remove();if(isStaff()){
-    const d=document.createElement('div');d.id='account-quick-links';d.className='panel';d.innerHTML=`<h3>${esc(t('staffPanel'))}</h3><button class="secondary-btn" data-nav="staff">${esc(t('staffNav'))}</button> ${isAdmin()?`<button class="secondary-btn" data-nav="admin">${esc(t('adminNav'))}</button>`:''}`;
-    document.querySelector('.account-side').append(d);
-  }
-}
-async function saveProfile(e){e.preventDefault();const f=e.target;try{await api('/api/account/profile',{method:'PUT',body:Object.fromEntries(new FormData(f).entries())});await loadUser();toast(t('saved'));renderAccount()}catch(e){toast(e.message)}}
-async function changePassword(e){e.preventDefault();try{await api('/api/account/password',{method:'POST',body:Object.fromEntries(new FormData(e.target).entries())});toast(t('passwordChanged'));await loadUser();await refreshAll();openAuth();}catch(e){toast(e.message)}}
-async function renderStaff(){if(!isStaff())return;try{
-  const rows=await api('/api/staff/reservations');
-  $('staff-reservations').innerHTML=rows.length?`<table class="data-table"><thead><tr><th>${esc(t('reservationId'))}</th><th>${esc(t('name'))}</th><th>${esc(t('users'))}</th><th>${esc(t('status'))}</th><th>${esc(t('pickupDay'))}</th><th>${esc(t('apply'))}</th></tr></thead><tbody>${rows.map(r=>`<tr><td><strong>#${Number(r.id)}</strong></td><td>${esc(r.title)}</td><td>${esc(r.full_name)}<small class="muted"> ${esc(r.phone||'')}</small></td><td><span class="pill">${esc(statusLabel(r.status))}</span></td><td>${esc(localDate(r.pickup_day))}</td><td>${['RESERVED','READY'].includes(r.status)?`<button type="button" class="small-btn" data-staff-fill="issue" data-reservation-id="${Number(r.id)}">${esc(t('issue'))}</button>`:r.status==='ISSUED'?`<button type="button" class="small-btn" data-staff-fill="return" data-reservation-id="${Number(r.id)}">${esc(t('returnBook'))}</button>`:'—'}</td></tr>`).join('')}</tbody></table>`:empty('emptyTable');
-}catch(e){toast(e.message)}}
-async function staffAction(e,kind){e.preventDefault();try{await api('/api/staff/'+kind,{method:'POST',body:Object.fromEntries(new FormData(e.target).entries())});e.target.reset();toast(t('done'));await refreshAll()}catch(err){toast(err.message)}}
-function table(headers,rows){return rows.length?`<div class="panel table-scroll"><table class="data-table"><thead><tr>${headers.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`:empty('emptyTable')}
-function adminForm(book){const b=book||{};const input=(label,name,value,extra='')=>`<label><span>${esc(label)}</span><input name="${name}" value="${esc(value||'')}" ${extra}></label>`;
-  return `<div class="panel"><h3>${esc(book?t('edit'):t('addBook'))}</h3><form id="admin-book-form" data-id="${book?book.id:''}" class="inline-form">
-  ${input(t('name'),'title',b.title,'required maxlength="220"')}${input(t('author'),'author',b.author,'required maxlength="180"')}
-  ${input(t('titleKk'),'titleKk',b.title_kk,'maxlength="220"')}${input(t('titleRu'),'titleRu',b.title_ru,'maxlength="220"')}
-  ${input(t('titleEn'),'titleEn',b.title_en,'maxlength="220"')}${input(t('genre'),'genre',b.genre,'maxlength="80"')}
-  <label><span>${esc(t('bookLang'))}</span><select name="language">${['kk','ru','en'].map(l=>`<option value="${l}" ${b.language===l?'selected':''}>${l.toUpperCase()}</option>`).join('')}</select></label>
-  ${input(t('copies'),'copies',b.copies===undefined?0:b.copies,'type="number" min="0" max="100000" required')}
-  <label class="full"><span>${esc(t('coverUrl'))}</span><input name="coverUrl" type="url" value="${esc(b.cover_url||'')}" placeholder="https://..."></label>
-  <label class="full"><span>${esc(t('description'))}</span><textarea name="description" maxlength="4000" rows="3">${esc(b.description||'')}</textarea></label>
-  <label class="full"><input type="checkbox" name="isPublic" ${b.is_public===false?'':'checked'}> ${esc(t('public'))}</label>
-  <div class="full"><button class="primary-btn">${esc(t('save'))}</button> ${book?`<button type="button" class="small-btn" data-action="clear-edit">${esc(t('cancel'))}</button>`:''}</div></form></div>`;
-}
-async function renderAdmin(){if(!isAdmin())return;
-  document.querySelectorAll('[data-admin]').forEach(b=>b.classList.toggle('selected',b.dataset.admin===state.admin));$('admin-content').innerHTML=`<div class="panel">${esc(t('loading'))}</div>`;
-  try{let html='';if(state.admin==='dashboard'){
-    const x=await api('/api/admin/stats');let cells=[['books','bookCount'],['copies','copies'],['users','users'],['staff','staff'],['activeReservations','activeLoans'],['completedLoans','completedLoans']];
-    html=`<div class="metrics">${cells.map(([k,l])=>`<div class="metric"><strong>${Number(x[k])}</strong><small>${esc(t(l))}</small></div>`).join('')}</div><div class="panel"><h3>${esc(t('adminHint'))}</h3><p class="muted">${esc(t('adminPanel'))} · ParaQ</p></div>`;
-  }else if(state.admin==='books'){
-    state.adminBooks=await api('/api/admin/books');html=adminForm(null)+table([t('name'),t('author'),t('copies'),t('status'),t('apply')],state.adminBooks.map(b=>`<tr><td>${esc(b.title)} ${b.online?'📖':''}</td><td>${esc(b.author)}</td><td>${Number(b.copies)}</td><td>${b.is_public?esc(t('active')):esc(t('archive'))}</td><td><button class="small-btn" data-action="edit-book" data-id="${b.id}">${esc(t('edit'))}</button><button class="small-btn" data-action="upload-book" data-id="${b.id}">${esc(t('upload'))}</button>${isRomeo(b)?`<div class="translation-actions"><button class="small-btn" data-action="import-romeo" data-id="${b.id}" data-lang="en">↓ EN ${b.has_en?'✓':''}</button><button class="small-btn" data-action="import-romeo" data-id="${b.id}" data-lang="ru">↓ RU ${b.has_ru?'✓':''}</button><button class="small-btn" data-action="upload-translation" data-id="${b.id}" data-lang="kk">↑ ҚАЗ ${b.has_kk?'✓':''}</button><button class="small-btn" data-action="upload-translation" data-id="${b.id}" data-lang="en">↑ EN</button><button class="small-btn" data-action="upload-translation" data-id="${b.id}" data-lang="ru">↑ RU</button></div>`:''}</td></tr>`));
-  }else if(state.admin==='users'){
-    const xs=await api('/api/admin/users');html=table([t('username'),t('fullName'),t('phone'),t('status'),t('activeLoans'),t('apply')],xs.map(u=>`<tr><td>${esc(u.username)}</td><td>${esc(u.full_name)}<small class="muted"> ${esc(u.email)}</small></td><td>${esc(u.phone)}</td><td>${u.deleted_at?esc(t('deleteAccount')):u.active&&!u.banned_until?esc(t('active')):esc(t('blocked'))}</td><td>${Number(u.issued_count)}</td><td>${u.deleted_at?'—':`<button class="small-btn" data-action="user-ban" data-id="${u.id}">${esc(t('ban'))}</button><button class="small-btn" data-action="user-unban" data-id="${u.id}">${esc(t('unban'))}</button><button class="small-btn warn" data-action="user-delete" data-id="${u.id}">${esc(t('deleteAccount'))}</button>`}</td></tr>`));
-  }else if(state.admin==='staff'){
-    const xs=await api('/api/admin/staff');html=`<div class="panel"><h3>${esc(t('addStaff'))}</h3><form id="admin-staff-form" class="inline-form"><label><span>${esc(t('username'))}</span><input name="username" required></label><label><span>${esc(t('fullName'))}</span><input name="fullName" required></label><label><span>${esc(t('password'))}</span><input name="password" type="password" minlength="6" required></label><label><span>${esc(t('phone'))}</span><input name="phone"></label><div class="full"><button class="primary-btn">${esc(t('addStaff'))}</button></div></form></div>`+
-    table([t('username'),t('fullName'),t('phone'),t('status'),t('apply')],xs.map(u=>`<tr><td>${esc(u.username)}</td><td>${esc(u.full_name)}</td><td>${esc(u.phone)}</td><td>${u.active?esc(t('active')):esc(t('blocked'))}</td><td><button class="small-btn" data-action="staff-ban" data-id="${u.id}">${esc(t('ban'))}</button><button class="small-btn" data-action="staff-unban" data-id="${u.id}">${esc(t('unban'))}</button></td></tr>`));
-  }else if(state.admin==='reports'){
-    const xs=await api('/api/admin/reports');html=table([t('name'),t('copies'),t('activeLoans'),t('completedLoans'),t('queue')],xs.map(b=>`<tr><td>${esc(b.title)}</td><td>${Number(b.copies)}</td><td>${Number(b.currently_out)}</td><td>${Number(b.returned)}</td><td>${Number(b.waiting)}</td></tr>`));
-  }else if(state.admin==='logs'){
-    const xs=await api('/api/admin/logs');html=table([t('date'),t('username'),t('status'),t('details')],xs.map(l=>`<tr><td>${esc(String(l.created_at||''))}</td><td>${esc(l.actor||'system')}</td><td>${esc(l.action)}</td><td>${esc(l.detail||'')}</td></tr>`));
-  }$('admin-content').innerHTML=html;
- }catch(e){$('admin-content').innerHTML=empty('failed');toast(e.message)}
-}
-async function adminSaveBook(e){e.preventDefault();const form=e.target;const id=form.dataset.id;let body=Object.fromEntries(new FormData(form).entries());body.copies=Number(body.copies);body.isPublic=!!form.elements.isPublic.checked;
- try{await api(id?'/api/admin/books/'+id:'/api/admin/books',{method:id?'PUT':'POST',body});toast(t('done'));await refreshAll()}catch(e){toast(e.message)}}
-async function staffCreate(e){e.preventDefault();try{await api('/api/admin/staff',{method:'POST',body:Object.fromEntries(new FormData(e.target).entries())});toast(t('done'));renderAdmin()}catch(e){toast(e.message)}}
-async function uploadBook(id){const inp=document.createElement('input');inp.type='file';inp.accept='.txt,.pdf,.epub';inp.onchange=async()=>{
-  if(!inp.files?.length)return;const file=inp.files[0];if(file.size>10_000_000){toast('10 MB');return}
-  const form=new FormData();form.append('file',file);try{await api('/api/admin/books/'+id+'/file',{method:'POST',body:form});toast(t('done'));await refreshAll()}catch(e){toast(e.message)}};inp.click()}
-async function userCommand(kind,id){const admin=kind.startsWith('staff'),action=kind.endsWith('unban')?'unban':'ban';
-  if(!confirm(t('confirm')))return;
-  let days=0;if(!admin&&action==='ban'){const d=prompt(`${t('days')}: 0 = ${t('banForever')}`, '7');if(d===null)return;days=Number(d);if(!Number.isInteger(days)||days<0||days>365){toast(t('failed'));return}}
-  try{await api(`/api/admin/${admin?'staff':'users'}/${id}/status`,{method:'POST',body:{action,days}});toast(t('done'));renderAdmin()}catch(e){toast(e.message)}}
-async function userDelete(id){if(!confirm(t('deleteAccount')+'? '+t('confirm')))return;
-  try{await api('/api/admin/users/'+id,{method:'DELETE'});toast(t('done'));renderAdmin()}catch(e){toast(e.message)}}
-async function adminEditBook(id){state.admin='books';renderAdmin();const b=state.adminBooks.find(x=>Number(x.id)===Number(id));if(b){$('admin-content').innerHTML=adminForm(b)+$('admin-content').innerHTML;$('admin-book-form').scrollIntoView({behavior:'smooth'})}}
-async function readBook(id){
- if(!isLogged()){openAuth();return}
- state.readerBook=Number(id);const b=state.books.find(x=>Number(x.id)===Number(id));if(!b){toast(t('fileMissing'));return}
- dialogClose('book-dialog');
- try{
-   let langs=await api('/api/book-languages/'+id);
-   const select=$('reader-language');select.hidden=!langs.length;select.innerHTML=langs.map(x=>`<option value="${esc(x.lang)}">${esc({kk:'ҚАЗ',ru:'РУС',en:'ENG'}[x.lang]||x.lang)}</option>`).join('');
-   const pref=langs.some(x=>x.lang===state.lang)?state.lang:langs[0]?.lang;
-   if(pref){select.value=pref;await loadReaderLanguage(pref)}
-   else await loadReaderOriginal(id,b);
-   $('reader-title').textContent=title(b);$('reader-dialog').dataset.readerTheme=state.readerTheme;$('reader-theme').value=state.readerTheme;
-   $('reader-content').style.setProperty('--reader-size',state.readerSize+'px');state.readerPercent=Number(state.progress.find(x=>Number(x.id)===id)?.percentage||0);
-   $('reader-progress').value=state.readerPercent;$('reader-percent').textContent=state.readerPercent+'%';modal('reader-dialog');
- }catch(e){toast(e.message)}
-}
-async function loadReaderLanguage(lang){
- const r=await fetch(`/api/book-languages/${state.readerBook}/${lang}`,{credentials:'same-origin'});
- if(!r.ok)throw new Error('This language is not uploaded yet');
- const reader=$('reader-content');const blob=reader.dataset.blobUrl;if(blob){URL.revokeObjectURL(blob);delete reader.dataset.blobUrl}
- reader.classList.remove('pdf-content');reader.textContent=await r.text();reader.scrollTop=0;
-}
-async function loadReaderOriginal(id,b){
- const r=await fetch('/api/books/'+id+'/content',{credentials:'same-origin'});
- if(!r.ok){throw new Error(t('fileMissing'))}
- const type=r.headers.get('content-type')||'text/plain',reader=$('reader-content');reader.innerHTML='';reader.classList.remove('pdf-content');
- if(type.includes('pdf')){const blob=await r.blob();const url=URL.createObjectURL(blob);const frame=document.createElement('iframe');frame.title=title(b);frame.src=url;reader.append(frame);reader.classList.add('pdf-content');reader.dataset.blobUrl=url}
- else if(type.includes('epub')){reader.textContent=await api('/api/books/'+id+'/epub-text')}
- else reader.textContent=await r.text();
-}
-async function importRomeo(id,lang){
- if(!confirm(`Romeo and Juliet: ${lang.toUpperCase()} толық мәтінін қоғамдық дереккөзден импорттаймыз ба?`))return;
- try{const result=await api(`/api/book-languages/${id}/${lang}/import`,{method:'POST'});toast(`✓ ${lang.toUpperCase()}: ${result.characters} таңба`);await refreshAll();renderAdmin()}
- catch(e){toast(e.message)}
-}
-async function uploadTranslation(id,lang){
- const input=document.createElement('input');input.type='file';input.accept='.txt';input.onchange=async()=>{
-  if(!input.files?.length)return;const form=new FormData();form.append('file',input.files[0]);
-  try{const out=await api(`/api/book-languages/${id}/${lang}`,{method:'POST',body:form});toast(`✓ ${lang.toUpperCase()}: ${out.characters} таңба`);await refreshAll();renderAdmin()}
-  catch(e){toast(e.message)}
- };input.click();
-}
-async function saveProgress(){try{if(!state.readerBook)return;await api('/api/books/'+state.readerBook+'/progress',{method:'PUT',body:{percentage:state.readerPercent}});toast(t('progressSaved'));state.progress=await api('/api/progress')}
- catch(e){toast(e.message)}}
-function readerClose(){const url=$('reader-content').dataset.blobUrl;if(url){URL.revokeObjectURL(url);delete $('reader-content').dataset.blobUrl}saveProgress();dialogClose('reader-dialog')}
-function openAuth(){state.authTab='login';renderAuth();modal('auth-dialog')}
-function renderAuth(){document.querySelectorAll('[data-auth-tab]').forEach(x=>x.classList.toggle('selected',x.dataset.authTab===state.authTab));$('auth-name-row').hidden=state.authTab==='login';$('auth-name-row').querySelector('input').required=state.authTab==='register';$('auth-title').textContent=t(state.authTab);$('auth-submit').textContent=t(state.authTab);const pw=$('auth-form').elements.password;pw.minLength=state.authTab==='register'?6:0;pw.maxLength=72;}
-async function submitAuth(e){e.preventDefault();const form=e.target,values=Object.fromEntries(new FormData(form).entries());try{
-  if(state.authTab==='register'){
-    await api('/api/auth/register',{method:'POST',body:values});toast(t('accountCreated'));state.authTab='login';renderAuth();form.elements.password.value='';return;
-  }
-  const data=new URLSearchParams({username:values.username,password:values.password});await api('/api/auth/login',{method:'POST',body:data.toString(),headers:{'Content-Type':'application/x-www-form-urlencoded'}});
-  await csrf();await loadUser();await refreshAll();dialogClose('auth-dialog');toast(t('done'));go(state.user.role==='ADMIN'?'admin':state.user.role==='LIBRARIAN'?'staff':'home');form.reset();
- }catch(e){toast(e.message==='Invalid username or password'?t('invalidCredentials'):e.message)}}
-async function logout(){try{await api('/api/auth/logout',{method:'POST'});state.user={role:'GUEST'};await csrf();await refreshAll();go('home')}catch(e){toast(e.message)}}
-async function openNotifications(){if(!isLogged()){openAuth();return}const p=$('notifications-pop');p.hidden=!p.hidden;if(!p.hidden){
-  $('notifications-list').innerHTML=state.notices.length?state.notices.map(n=>`<div class="notice ${n.seen?'':'unseen'}">${esc(n['message_'+state.lang]||n.message_kk)}</div>`).join(''):empty('emptyNotifications');}}
-async function markRead(){try{await api('/api/notifications/read',{method:'POST'});state.notices=await api('/api/notifications');$('notifications-pop').hidden=true;updateHeader()}catch(e){toast(e.message)}}
-async function reviewSubmit(e){e.preventDefault();try{await api(`/api/books/${state.chosenBook}/reviews`,{method:'POST',body:{rating:Number(e.target.elements.rating.value),body:e.target.elements.body.value}});dialogClose('book-dialog');await detail(state.chosenBook)}catch(e){toast(e.message)}}
-async function userActions(action,id,lang){try{
-  if(action==='story')return storyOpen(id);
-  if(action==='import-romeo')return importRomeo(id,lang);
-  if(action==='upload-translation')return uploadTranslation(id,lang);
-  if(action==='favorite')return favorite(id);
-  if(action==='detail')return detail(id);
-  if(action==='read')return readBook(id);
-  if(action==='reserve')return openReserve(id);
-  if(action==='waitlist')return joinQueue(id);
-  if(action==='cancel-reservation'){if(!confirm(t('confirm')))return;await api(`/api/reservations/${id}/cancel`,{method:'POST'});await refreshAll();toast(t('done'))}
-  if(action==='renew'){await api(`/api/reservations/${id}/renew`,{method:'POST'});await refreshAll();toast(t('done'))}
-  if(action==='leave-waitlist'){await api(`/api/waitlist/${id}`,{method:'DELETE'});await refreshAll();toast(t('done'))}
-  if(action==='edit-book'){const b=state.adminBooks.find(x=>Number(x.id)===Number(id));if(b){$('admin-content').innerHTML=adminForm(b)+$('admin-content').innerHTML;$('admin-book-form').scrollIntoView({behavior:'smooth'})}}
-  if(action==='clear-edit')renderAdmin();
-  if(action==='upload-book')uploadBook(id);
-  if(action==='user-delete')userDelete(id);
-  if(['user-ban','user-unban','staff-ban','staff-unban'].includes(action))userCommand(action,id);
-  if(action==='read-notifications')markRead();
-  if(action==='logout')logout();
-  if(action==='auth')openAuth();
- }catch(e){toast(e.message)}}
-function initEvents(){
-  document.addEventListener('click',e=>{
-    const close=e.target.closest('[data-close]');if(close){const id=close.dataset.close;if(id==='reader-dialog')readerClose();else dialogClose(id);return}
-    const nav=e.target.closest('[data-nav]');if(nav){go(nav.dataset.nav);return}
-    const a=e.target.closest('[data-action]');if(a){userActions(a.dataset.action,Number(a.dataset.id||0),a.dataset.lang);return}
-    const at=e.target.closest('[data-auth-tab]');if(at){state.authTab=at.dataset.authTab;renderAuth();return}
-    const tab=e.target.closest('[data-tab]');if(tab){state.tab=tab.dataset.tab;renderMyBooks();return}
-    const ad=e.target.closest('[data-admin]');if(ad){state.admin=ad.dataset.admin;renderAdmin();return}
-  });
-  $('lang').onchange=e=>setLanguage(e.target.value);$('theme').onchange=e=>setTheme(e.target.value);
-  ['search','filter-kind','filter-genre','filter-language'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderCatalog));
-  $('filter-toggle').onclick=()=>{$('filters').classList.toggle('expanded')};$('bell').onclick=openNotifications;
-  $('auth-form').onsubmit=submitAuth;$('profile-form').onsubmit=saveProfile;$('password-form').onsubmit=changePassword;$('reserve-form').onsubmit=reserveBook;
-  $('issue-form').onsubmit=e=>staffAction(e,'issue');$('return-form').onsubmit=e=>staffAction(e,'return');
-  document.addEventListener('click',e=>{
-    const btn=e.target.closest('[data-staff-fill]');if(!btn)return;
-    const form=$(btn.dataset.staffFill==='issue'?'issue-form':'return-form');
-    form.elements.reservationId.value=btn.dataset.reservationId;
-    form.scrollIntoView({behavior:'smooth',block:'center'});
-    form.elements.reservationId.focus();
-  });
-  document.addEventListener('submit',e=>{if(e.target.id==='review-form'){e.preventDefault();reviewSubmit(e)}if(e.target.id==='admin-book-form'){e.preventDefault();adminSaveBook(e)}if(e.target.id==='admin-staff-form'){e.preventDefault();staffCreate(e)}});
-  $('reader-language').onchange=async e=>{try{await loadReaderLanguage(e.target.value)}catch(err){toast(err.message)}};
-  $('reader-theme').onchange=e=>{state.readerTheme=e.target.value;localStorage.setItem('paraq-reader-theme',state.readerTheme);$('reader-dialog').dataset.readerTheme=state.readerTheme};
-  $('reader-smaller').onclick=()=>{state.readerSize=Math.max(14,state.readerSize-2);$('reader-content').style.setProperty('--reader-size',state.readerSize+'px');localStorage.setItem('paraq-reader-size',state.readerSize)};
-  $('reader-larger').onclick=()=>{state.readerSize=Math.min(34,state.readerSize+2);$('reader-content').style.setProperty('--reader-size',state.readerSize+'px');localStorage.setItem('paraq-reader-size',state.readerSize)};
-  $('reader-progress').oninput=e=>{state.readerPercent=Number(e.target.value);$('reader-percent').textContent=state.readerPercent+'%'};$('reader-save').onclick=saveProgress;
-  $('reader-content').addEventListener('scroll',e=>{if($('reader-content').classList.contains('pdf-content'))return;const el=e.target;if(el.scrollHeight<=el.clientHeight)return;
-    const percent=Math.min(100,Math.round(100*el.scrollTop/(el.scrollHeight-el.clientHeight)));if(percent>state.readerPercent){state.readerPercent=percent;$('reader-progress').value=percent;$('reader-percent').textContent=percent+'%'}},{passive:true});
-  for(const d of document.querySelectorAll('dialog'))d.addEventListener('click',e=>{if(e.target===d){if(d.id==='reader-dialog')readerClose();else d.close()}});
-  
-}
-async function start(){initEvents();initTheme();$('lang').value=state.lang;document.documentElement.lang=state.lang;applyTranslations();
-  await csrf();await loadUser();await refreshAll();const hash=location.hash.slice(1);if(['home','catalog','online','favorites','mybooks','account','passport','staff','admin'].includes(hash))go(hash);
-}
-start();
+});
