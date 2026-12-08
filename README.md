@@ -1,42 +1,86 @@
-# QOR Mobile 2.0
+# ParaQ 3.4 — StoryMode (оқу демонстрациясы)
 
-Учебный интернет-магазин смартфонов для кейса «Базы данных и безопасность» в ALT Университете. Покупатель оформляет заказ, кладовщик резервирует и выдаёт товар через складские операции, менеджер меняет цены и контролирует продажи. PostgreSQL проверяет полномочия даже при прямом подключении к базе.
+Негізгі кітапхана функциялары ParaQ 3.3 нұсқасынан сақталды. Қосылған StoryMode: Ромеоны 4 маңызды шешімде басқару, 3 аяқталу, бірнеше өтуді сақтау, қазақша/орысша/ағылшынша интерфейс, AI болмаса жергілікті демо-сценарий.
 
-## Запуск на Windows
+**Үш тілдегі толық кітап мәтіндері:** EN және RU админ панелінен тегін қоғамдық дереккөздерден импортталады, KK үшін бөлек толық аударманы жүктеу қажет (немесе `tools/translate_romeo_kz.py` арқылы API көмегімен жасауға болады). Түпнұсқа тек ағылшын тілінде. Орысша және қазақша — аудармалар. Қосымша егжей-тегжей: `STORYMODE_NUSKAULYK_KK.md`.
 
-1. Распакуйте ZIP в отдельную папку. В её корне должны лежать `pom.xml`, `Dockerfile` и `START-WINDOWS.bat`.
-2. Запустите Docker Desktop в режиме Linux containers. При первом запуске потребуется интернет для загрузки образов и зависимостей Maven.
-3. Откройте `START-WINDOWS.bat`. Он создаст локальный `.env` со случайными паролями, соберёт контейнер и откроет магазин после ответа `/api/ready`. По умолчанию адрес магазина — `http://localhost:8080`.
-4. Для покупателя нажмите «Вход» → «Регистрация». Логин от 3 символов, пароль от 6. Логины первых сотрудников — `manager` и `warehouse`. Их первоначальные пароли находятся в вашем локальном `.env` в строках `MANAGER_INIT_PASSWORD` и `WAREHOUSE_INIT_PASSWORD`.
-5. Кнопки выбора языка и темы находятся в шапке. После входа сотрудника открывается его рабочая панель. `STOP-WINDOWS.bat` останавливает локальные контейнеры с сохранением данных.
+---
 
-Если порт занят, укажите `LOCAL_PORT=8081` в локальном `.env` и повторите запуск. Вывод сборки и ошибки приложения доступны через `docker compose logs shop`, состояние базы — через `docker compose logs db`. Переменные начального пароля действуют при создании первого сотрудника соответствующей роли. Для уже созданного аккаунта используется его текущий пароль.
+# ParaQ Next — Java / Spring Boot + PostgreSQL
 
-## Демонстрация преподавателю
+**Separate replacement project**, designed from the known ParaQ v2 functionality and agreed UI requirements. The original ParaQ v2 source ZIP was not retrievable into the working environment, so this is an independently implemented version, **not a verified in-place upgrade of v2**. Do not run it against the current production database without a reviewed migration and backup.
 
-| Шаг | Что показать |
-| --- | --- |
-| 1 | Войдите покупателем, найдите смартфон, добавьте его в корзину и оформите самовывоз. Запишите сумму заказа. |
-| 2 | В панели менеджера откройте тот же товар. Измените цену и укажите причину. В разделе безопасности появятся старое и новое значения. В заказе покупателя сохранится прежняя цена. |
-| 3 | Войдите кладовщиком. В запасах видны физическое количество, резерв и доступный остаток. Проведите заказ через сборку, готовность и выдачу. |
-| 4 | Покупатель может подать заявку на возврат завершённого заказа. Менеджер принимает решение. Кладовщик указывает количество неисправных устройств по каждой позиции и принимает возврат. |
-| 5 | Откройте дневной отчёт менеджера, скачайте XLSX. Для прямой проверки прав PostgreSQL смотрите `tests/postgres.py` и `docs/TESTING.md`. |
+## Implemented
 
-## Содержимое проекта
+- Responsive interface for phone and desktop, bottom navigation on phones, collapsible catalog filters
+- Library-themed, low-contrast light/dark/soft UI, separate sepia/light/dark reading mode, font size + scroll progress
+- Kazakh/Russian/English UI and optional translated title fields
+- Login/register (Spring Security + BCrypt, session authentication, CSRF), reader profile (full name, phone, optional email/address), password update
+- Physical reservations using calendar dates (today + next 2 days); reservation IDs for issue/return, cancellation and single renewal
+- Waitlist with automatic offers upon returns/cancellations and daily expiration processing
+- Favorites, ratings/reviews, online TXT/PDF/EPUB reader with reading progress
+- Role-separated admin panel: overview, books, reader accounts, staff, reports, audit logs
+- Staff panel separate from admin: loans by reservation ID, returns and damaged/lost status
+- Reader ban/unban (temporary/permanent); anonymized removal if no active loans; staff activation/deactivation
+- E-book bytes stored in the SQL database instead of the server's ephemeral local disk
+- Non-destructive schema creation on startup, seeded demo books and original reading example
 
-| Файл или каталог | Назначение |
-| --- | --- |
-| `src/main/java/kz/qor/` | Spring Boot, регистрация и сессии, магазин, поддержка, отчёты, склад, резервное копирование |
-| `src/main/resources/static/` | Витрина, панели, словарь KZ/RU/EN, локальные шрифты и изображения |
-| `db/new.sql` | Установка на пустую базу с уже созданными SQL-ролями и 20 учебными товарами |
-| `db/upgrade.sql` | Обновление существующей схемы первой версии с сохранением данных |
-| `src/test/`, `tests/`, `scripts/test-local.sh` | JUnit, HTTP, прямые SQL-подключения, восстановление, браузер и миграции |
-| `docs/ARCHITECTURE.md` | Сущности, права и объяснение SQL для защиты |
-| `docs/DEPLOYMENT.md` | Нативный запуск, Render, Neon, резервная копия, восстановление и откат |
-| `docs/CHANGES.md` | Исходная версия, этапы переработки и принятые решения |
-| `docs/TESTING.md` | Фактически проверенные сценарии и границы проверки |
-| `docs/ASSETS.md` | Происхождение фото, иллюстраций и шрифтов |
+## Run on Windows
 
-## Перед ручной загрузкой
+1. Install Java 21 and Maven 3.9+. Run `java -version` and `mvn -version`.
+2. Extract the ZIP and open the `ParaQ_Next` folder (contains `pom.xml`).
+3. On Windows, stop any running ParaQ process, then double-click **`ADMIN_SETUP_WINDOWS.bat`**.
+   It prompts for a private admin login (default `admin`) and a password twice, then runs the server.
+   This script can **create** the first administrator OR **reset** a previously created admin
+   without deleting books, reservations or readers. The password is never hardcoded into the source.
+4. Visit `http://localhost:8080`. Log in with the values entered in the setup window.
+   On subsequent runs use `START_WINDOWS.bat`; you do not need to reset the admin each time.
 
-Основа проекта — полный архив от 30 ноября 2026 года и обновление аккаунтов от 7 декабря. Текущая ревизия GitHub не была доступна для сверки. Если в вашей ветке появились более поздние изменения, сравните их с содержимым ZIP перед загрузкой. При ручном переносе поместите в корень репозитория именно содержимое распакованной папки, включая `.gitignore`, `.dockerignore` и шаблон `.env.example`. Для проверки совместимости с вашей схемой сначала используйте копию базы и инструкцию развёртывания.
+   Manual alternative for experienced users:
+   ```powershell
+   $env:PARAQ_ADMIN_USERNAME="admin"
+   $env:PARAQ_ADMIN_PASSWORD="YOUR_PRIVATE_PASSWORD_WITH_6_PLUS_CHARACTERS"
+   $env:PARAQ_ADMIN_RESET="true" # Only for the single recovery run
+   mvn spring-boot:run
+   ```
+   Clear `PARAQ_ADMIN_RESET` and `PARAQ_ADMIN_PASSWORD` from the shell after this run.
+   Do not put secrets into GitHub, log files or screenshots.
+
+5. Register a test reader account. Add a phone number in Profile to test a physical reservation. The seeded e-books are original short stories (for example «Таңғы кітапхана»).
+
+## Update existing ParaQ 3.3 on GitHub/Render
+
+Use `ParaQ_3_3_NoQR_GitHub.zip`, replace `src` and `pom.xml` in the existing GitHub repository, and **delete** `src/main/java/kz/paraq/QrScanner.java` and `src/test/java/kz/paraq/QrScannerTest.java` from GitHub. Keep the existing Dockerfile, Render web service and PostgreSQL database.
+
+Take a database backup first. On deployment, schema initialization removes only the obsolete QR column from existing reservations, not the reservation rows.
+
+## Testing status
+
+Static frontend syntax is checked with `node --check`; Java compilation/integration testing requires Maven dependencies. The current environment has Java 21 but no Maven and no access to Maven Central, so a successful full Spring Boot build or live deployment cannot be claimed here.
+
+
+## ParaQ 3.3.1 — QR функциясы өшірілген
+
+Қызметкер панелінде QR сканері жоқ. Броньдың нөмірі (ID) бойынша кітап беріледі немесе қайтарылады. Оқырман өзінің «Менің кітаптарым» бөлімінде бронь нөмірін көреді.
+
+`schema.sql` ескі 3.3 кестесінен `qr_code` бағанын жояды, **броньдардың жолдары мен аккаунттар сақталады**. Бұл схема миграциясының алдында PostgreSQL сақтық көшірмесін жасаған дұрыс. Жаңа Render қызметі немесе дерекқор ашылмайды; қолданыстағы 3.3 қызметін жаңартамыз.
+
+Ескірген GitHub-тағы `QrScanner.java` пен `QrScannerTest.java` файлдарын жүктегенде міндетті түрде өшіру керек. Жаңа кодта ZXing тәуелділігі жоқ.
+
+**Тексерілгені:** Node.js көмегімен frontend JavaScript синтаксисі; SQL және Java кодтарының статикалық тексерулері. Бұл ортада Maven жоқ, сондықтан толық Java құрастыруы мен нақты Render дерекқорындағы миграция іске қосылып тексерілген жоқ.
+
+
+## ParaQ Passport + Quest + Time Capsule (3.5)
+
+This release adds an integrated reader passport at `/#passport`, accessible from the homepage, desktop navigation, and profile. StoryMode files and endpoints are unchanged.
+
+* **Passport**: automatically calculates XP, levels and milestones from real reading/borrowing/review/favorites activity. No AI or paid external API.
+* **Quest**: nine fixed one-time reading missions, automatically complete when the existing database activities satisfy the requirements. XP is recalculated from the current qualifying records (not a spendable balance).
+* **Time Capsule**: one private prediction per book, created before finishing it. Revealed automatically after online reading reaches 100% or a physical book has status `RETURNED`. The server does not disclose sealed predictions in the API.
+* New isolated Spring controller: `ReaderPassportController.java`; database table `reading_capsules`. The previous tables remain unchanged.
+* The existing StoryMode is left as it was. No new environment variables are required.
+* New API endpoints: `GET /api/passport/status`, `POST /api/passport/capsules/{bookId}` (authenticated + CSRF protected).
+
+**Deployment:** keep the existing Render service and PostgreSQL instance. Back up PostgreSQL before deploying. The first startup creates the additional table using `schema.sql`. No existing data is deliberately removed by this change.
+
+**Tests:** `mvn test` with Java 21. This runtime may not have Maven installed, so run the Maven tests via a machine with Maven or your CI before claiming production readiness.
